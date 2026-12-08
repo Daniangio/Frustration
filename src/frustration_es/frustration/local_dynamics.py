@@ -14,19 +14,22 @@ class LocalGaussianDynamicsNull(LocalCovarianceNull):
     not exact constrained MD, and must not be mistaken for validated physics.
     """
 
-    def fit(self, trajectories):
-        super().fit(trajectories)
+    def fit(self, trajectories, *, grouping_trajectories=None, clustering=None):
+        super().fit(
+            trajectories, grouping_trajectories=grouping_trajectories, clustering=clustering
+        )
         starts = np.concatenate([z[:-1] for z in trajectories])
         ends = np.concatenate([z[1:] for z in trajectories])
-        assignment = self.clustering.predict(starts)
+        assignment = self.assignments_
         self.flows, self.offsets, self.noise_roots, self.initial_positions = [], [], [], []
         self.stabilized, self.spectral_radii = [], []
         for cluster in range(self.n_clusters):
             selected = assignment == cluster
-            center = self.clustering.cluster_centers_[cluster]
+            center = self.centers_[cluster]
+            if selected.sum() < 2:
+                selected = np.ones(len(starts), dtype=bool)
+                self.fallback[cluster] = True
             x, y = starts[selected] - center, ends[selected] - center
-            if len(x) < 2:
-                raise ValueError("too few local observations for affine dynamics")
             offset = y.mean(axis=0)
             gram = x.T @ x
             ridge = max(np.trace(gram) / len(center), 1e-12) * 1e-6
@@ -48,19 +51,30 @@ class LocalGaussianDynamicsNull(LocalCovarianceNull):
         self.cache.clear()
         return self
 
-    def score(self, anchor_features, raw_scores, metric, horizon_steps, n_samples=256):
+    def score(
+        self,
+        anchor_features,
+        raw_scores,
+        metric,
+        horizon_steps,
+        n_samples=256,
+        *,
+        grouping_features=None,
+    ):
         if not hasattr(self, "flows"):
             raise ValueError("fit local dynamics on discovery trajectories first")
         features, raw = np.asarray(anchor_features), np.asarray(raw_scores)
         if len(features) != len(raw):
             raise ValueError("one score per anchor required")
-        clusters = self.clustering.predict(features)
+        clusters = self.clustering.predict(
+            features if grouping_features is None else grouping_features
+        )
         z, means, stds = np.empty(len(raw)), np.empty(len(raw)), np.empty(len(raw))
         for cluster in np.unique(clusters):
             key = (int(cluster), metric.name, horizon_steps, n_samples)
             if key not in self.cache:
                 rng = np.random.default_rng(self.seed + int(cluster))
-                center = self.clustering.cluster_centers_[cluster]
+                center = self.centers_[cluster]
                 windows = np.empty((n_samples, horizon_steps + 1, features.shape[1]))
                 pool = self.initial_positions[cluster]
                 windows[:, 0] = pool[rng.integers(len(pool), size=n_samples)]
@@ -86,7 +100,7 @@ class LocalGaussianDynamicsNull(LocalCovarianceNull):
             selected = clusters == cluster
             means[selected], stds[selected] = mean, std
             z[selected] = (raw[selected] - mean) / std
-        distance = np.linalg.norm(features - self.clustering.cluster_centers_[clusters], axis=1)
+        distance = np.linalg.norm(features - self.centers_[clusters], axis=1)
         return {
             "z_score": z,
             "null_mean": means,

@@ -11,7 +11,9 @@ import pandas as pd
 from scipy.spatial import cKDTree
 from scipy.stats import spearmanr
 
-from frustration_es.features.representation import AlignedCartesianEncoder, DistanceEncoder
+from frustration_es.features.alignment import align_frames
+from frustration_es.features.representation import DistanceEncoder
+from frustration_es.features.selection import mode_selection, select_atoms
 from frustration_es.frustration.metrics import (
     DirectionalReversalFrustration,
     PathEfficiencyFrustration,
@@ -31,19 +33,31 @@ def extract_features(run: Path, config):
     stored alongside features so future inference can reuse the same transform.
     """
     topology = md.load_topology(str(run / "topology.pdb"))
-    selection = topology.select(config.features.selection)
-    if len(selection) < 3:
-        raise ValueError("feature selection must contain at least three atoms")
+    selection = select_atoms(run / "topology.pdb", config.features.selection)
+    fitting = select_atoms(
+        run / "topology.pdb", mode_selection(config.alignment.mode, config.alignment.selection)
+    )
+    cluster_selection = select_atoms(
+        run / "topology.pdb", mode_selection(config.clustering.space, config.clustering.selection)
+    )
+    if len(fitting) < 3:
+        raise ValueError("alignment requires at least three selected atoms")
+    if config.clustering.space == "invariants" and len(cluster_selection) < 2:
+        raise ValueError("distance invariants require at least two selected atoms")
     chunk = config.frustration.chunk_frames
+    distance_atoms = []
+    if config.features.representation == "distances":
+        distance_atoms.append(len(selection))
+    if config.clustering.space == "invariants":
+        distance_atoms.append(len(cluster_selection))
+    if distance_atoms:
+        pairs = max(n * (n - 1) // 2 for n in distance_atoms)
+        # Bound temporary pair-vector arrays to roughly 32 MiB.
+        chunk = min(chunk, max(1, 32 * 1024**2 // max(1, pairs * 3 * 8)))
     reference_trajectory = md.load(str(config.system.topology))
     if config.system.periodic and reference_trajectory.unitcell_vectors is not None:
         reference_trajectory.make_molecules_whole(inplace=True)
-    reference = reference_trajectory.xyz[0, selection].copy()
-    encoder = (
-        AlignedCartesianEncoder(reference)
-        if config.features.representation == "aligned_cartesian"
-        else DistanceEncoder()
-    )
+    reference = reference_trajectory.xyz[0].copy()
     with (
         h5py.File(run / "trajectory.h5", "r") as source,
         h5py.File(run / "features.h5", "w") as out,
@@ -55,8 +69,19 @@ def extract_features(run: Path, config):
                     np.float32
                 )
                 trajectory.make_molecules_whole(inplace=True)
-            xyz = trajectory.xyz[:, selection]
-            features = encoder.transform(xyz)
+            aligned = align_frames(trajectory.xyz, reference, fitting)
+            xyz = aligned[:, selection]
+            features = (
+                xyz.reshape(len(xyz), -1)
+                if config.features.representation == "aligned_cartesian"
+                else DistanceEncoder().transform(xyz)
+            )
+            cluster_xyz = aligned[:, cluster_selection]
+            clustering_features = (
+                DistanceEncoder().transform(cluster_xyz)
+                if config.clustering.space == "invariants"
+                else cluster_xyz.reshape(len(xyz), -1)
+            )
             if start == 0:
                 out.create_dataset(
                     "features",
@@ -65,12 +90,26 @@ def extract_features(run: Path, config):
                     chunks=True,
                     compression="gzip",
                 )
+                out.create_dataset(
+                    "clustering_features",
+                    (len(source["positions"]), clustering_features.shape[1]),
+                    dtype="f8",
+                    chunks=True,
+                    compression="gzip",
+                )
                 out.create_dataset("reference", data=reference)
+                out.create_dataset("alignment_atom_indices", data=fitting)
+                out.create_dataset("clustering_atom_indices", data=cluster_selection)
+                import json
+
+                out.attrs["alignment_config"] = json.dumps(config.alignment.model_dump())
+                out.attrs["clustering_config"] = json.dumps(config.clustering.model_dump())
                 out.create_dataset("atom_indices", data=selection)
                 out.create_dataset("time_ps", data=source["time_ps"][:])
                 out.attrs["representation"] = config.features.representation
                 out.attrs["selection"] = config.features.selection
             out["features"][start : start + len(features)] = features
+            out["clustering_features"][start : start + len(features)] = clustering_features
 
 
 def compute_labels(run: Path, config):

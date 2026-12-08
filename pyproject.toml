@@ -7,10 +7,10 @@ name = "frustration-es"
 version = "0.1.0"
 description = "Reproducible experiments in frustration-guided molecular sampling"
 readme = "README.md"
-requires-python = ">=3.11,<3.14"
+requires-python = ">=3.11,<3.13"
 dependencies = [
-  "numpy>=2.0", "scipy>=1.14", "pandas>=2.2", "pyarrow>=18",
-  "h5py>=3.12", "mdtraj>=1.10", "openmm>=8.2,<9",
+  "numpy>=1.26,<2", "scipy>=1.14", "pandas>=2.2", "pyarrow>=18,<22",
+  "MDAnalysis>=2.8,<3", "dadapy", "h5py>=3.12", "mdtraj>=1.10,<1.11", "openmm>=8.2,<9",
   "pydantic>=2.10", "pyyaml>=6", "matplotlib>=3.9", "scikit-learn>=1.5", "threadpoolctl>=3.5",
 ]
 
@@ -43,3 +43,7 @@ markers = ["integration: short physical OpenMM simulation"]
 
 [tool.uv]
 conflicts = [[{extra = "cuda12"}, {extra = "cuda13"}]]
+
+[tool.uv.sources]
+# PHASE uses this branch; uv.lock fixes its exact commit.
+dadapy = { git = "https://github.com/sissa-data-science/DADApy.git", branch = "cluster_predict_develop" }

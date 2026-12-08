@@ -4,27 +4,12 @@ import pytest
 from frustration_es.frustration.local_null import LocalCovarianceNull
 from frustration_es.frustration.metrics import PathEfficiencyFrustration
 from frustration_es.kinetics.cores import (
-    PeriodicCoreModel,
-    angular_distance,
     committed_transition_events,
     core_transition_counts,
     first_passages,
     last_visited_core,
     restricted_mean_passage,
 )
-
-
-def test_periodic_cores_join_the_angle_seam():
-    rng = np.random.default_rng(4)
-    centers = np.radians([[179, -60], [0, 60]])
-    angles = np.concatenate([center + rng.normal(scale=0.06, size=(1000, 2)) for center in centers])
-    model = PeriodicCoreModel().fit(angles)
-    assert len(model.centers) == 2
-    seam = np.radians([[179, -60], [-179, -60]])
-    assigned = model.assign(seam)
-    assert assigned[0] == assigned[1] >= 0
-    assert model.assign(np.radians([[90, -120]]))[0] == -1
-    assert angular_distance(np.radians([179, 0]), np.radians([-179, 0])) < 0.04
 
 
 def test_core_counts_do_not_create_cross_trajectory_transitions():
@@ -56,7 +41,7 @@ def test_local_null_preserves_different_local_diffusion_and_flags_extrapolation(
         for i in range(1, len(xyz)):
             xyz[i] = center + 0.5 * (xyz[i - 1] - center) + rng.normal(size=2) * scales
         trajectories.append(xyz)
-    model = LocalCovarianceNull(n_clusters=2, seed=4).fit(trajectories)
+    model = LocalCovarianceNull(z=3, seed=4).fit(trajectories)
     eigenvalue_ratios = [
         np.linalg.eigvalsh(m.covariance)[-1] / np.linalg.eigvalsh(m.covariance)[0]
         for m in model.models
@@ -100,7 +85,7 @@ def test_mean_reverting_null_explains_a_confined_ou_process():
     training[0] = 0
     for i in range(1, len(training)):
         training[i] = 0.8 * training[i - 1] + rng.normal(scale=0.1)
-    model = LocalGaussianDynamicsNull(n_clusters=1, seed=42).fit([training])
+    model = LocalGaussianDynamicsNull(z=3, seed=42).fit([training])
     windows = np.empty((1500, 21, 1))
     windows[:, 0, 0] = rng.normal(scale=0.1 / np.sqrt(1 - 0.8**2), size=1500)
     for i in range(20):

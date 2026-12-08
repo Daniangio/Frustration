@@ -11,7 +11,8 @@ numbered research specifications remain at the repository root.
 | `io`, `provenance` | HDF5 states, manifests, hashes, versions | Versioned trajectory schema |
 | `features` | Unwrapping, alignment, invariant representations | `Encoder` protocol |
 | `frustration` | Window metrics and null controls | `FrustrationMetric` protocol |
-| `kinetics` | Independent evaluation coordinates and reference estimators | Per-system reference builder |
+| `clustering` | Automatic basin discovery and held-out assignment | `DensityPeakModel` DADAPy adapter |
+| `kinetics` | Cluster-basin reference estimators | Shared discovery-only reference builder |
 | `enhanced_sampling` | Selection, lineage, parallel campaigns, matched controls | `CandidateSelector`, `ForceProvider` protocols |
 | `analysis` | Feature/label pipeline, thermodynamics, cost accounting | Reusable services |
 | `plotting` | Headless diagnostic figure exports | Matplotlib functions |
@@ -51,9 +52,11 @@ Production start and end frames are included. A final partial output interval is
 saved but excluded from uniform-time metric computation.
 
 Feature extraction reads configurable HDF5 chunks, makes bonded molecules whole,
-selects topology-defined atoms, then aligns to the configured topology's reference.
+fits the chosen MDAnalysis alignment atom set against the configured topology's reference,
+transforms the full frame, then independently selects metric and clustering atoms.
 All runs sharing that topology share one reference. `features.h5` stores reference,
-atom indices, selection, representation and times. Metric evaluation and kNN
+metric/alignment/clustering atom indices, selections, representation, configurations
+and times. A separate `clustering_features` dataset prevents feature-space coupling. Metric evaluation and kNN
 density currently load the solute feature matrix into RAM. Streamed labels and
 out-of-core density estimation are future work before protein-scale campaigns.
 
@@ -91,16 +94,29 @@ initialization. It does not rescale coordinates or overwrite the original input.
 The export records trajectory checksum, frame, time, selected volume and source
 statistics. `export-prepared` reuses a completed NPT trajectory without rerunning it.
 
-`kinetics.cores` fits periodic density cores on discovery-only evaluation angles.
-It distinguishes last-visited core processes, completed transition paths and
-right-censored entry-to-entry passages. A slow eigenvector partition is a separate
-exploratory coarse-graining. `analysis.kinetic_validation` checks kinetics and
-compares independent discovery path probabilities against validation scores.
-`frustration.local_null` and `local_dynamics` receive only target-free feature
-trajectories; they never import evaluation coordinates or states. The latter
-fits local affine restoring drift, with explicit spectral stabilization and stored
-coefficients. Whole-trajectory bootstrap intervals are conditional on fixed
-discovery model definitions and are limited by the number of replicas.
+`clustering.DensityPeakModel` wraps PHASE's DADAPy `cluster_predict_develop`
+branch. It discovers ADP peaks with Z=3 by default, never a requested cluster count.
+Fitting uses discovery-only coordinates and a seeded distinct-frame budget.
+Validation uses DADAPy's density-aware prediction; numerical NPZ archives preserve
+prediction state without executable pickle files. The full cluster assignments
+are the kinetic basins. ADP halo memberships only identify between-basin excursions.
+`kinetics.cores` supplies generic counts, completed paths and censored passages;
+it contains no Ramachandran-based basin model. `kinetics.reference` optionally adds
+Ala2 angles solely for visualization. Campaign references ignore old per-run state
+labels and fit one shared model before evaluating validation trajectories.
+
+`analysis.kinetic_validation` checks cluster kinetics and compares independent
+completed-path probabilities in the chosen high-dimensional clustering space
+against validation scores. It fits local covariance and affine restoring-drift
+null controls using the same discovery density-peak grouping, even when metric
+features and clustering coordinates have different dimensions. Coefficients are
+stored in metric feature space. Whole-trajectory bootstrap intervals are
+conditional on the fixed discovery model and limited by replica count.
+
+`reanalyze-campaign` creates a new campaign view with symlinks to MD inputs and
+newly computed feature/label artifacts; no test data is opened. This migrates
+historical angle-grid workflows without replacing raw trajectories or old reports.
+Use a new output directory for every analysis configuration.
 
 `augment-reference` adds replicas to a completed campaign under an exclusive lock.
 It preserves existing trajectories and the original held-out group. The manifest

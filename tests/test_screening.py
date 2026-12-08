@@ -69,7 +69,6 @@ def test_assessment_does_not_open_held_out_data(tmp_path):
     config = load_config("configs/ala2_smoke.yaml", require_inputs=False)
     config.system.topology = Path("data/inputs/alanine-dipeptide.pdb").resolve()
     config.system.periodic = False
-    config.kinetics.bins_per_angle = 2
     config.frustration.horizons_ps = [0.04, 0.1]
     config.frustration.metrics = ["path"]
     config.frustration.null_samples = 32
@@ -102,6 +101,12 @@ def test_assessment_does_not_open_held_out_data(tmp_path):
         )
         with h5py.File(run / "features.h5", "w") as handle:
             handle.create_dataset("features", data=features)
+            handle.create_dataset("clustering_features", data=features)
+            handle.create_dataset("time_ps", data=times)
+            handle.attrs["alignment_config"] = json.dumps(config.alignment.model_dump())
+            handle.attrs["clustering_config"] = json.dumps(config.clustering.model_dump())
+            handle.attrs["selection"] = config.features.selection
+            handle.attrs["representation"] = config.features.representation
         reference = pd.DataFrame(
             {
                 "frame_index": np.arange(41),
@@ -157,7 +162,6 @@ def test_assessment_does_not_open_held_out_data(tmp_path):
         advanced,
         KineticValidationConfig(
             lags_ps=(0.04, 0.1),
-            local_null_clusters=1,
             local_null_samples=32,
             screened_horizons_ps=(0.04, 0.1),
             evaluation_spacing_ps=0.1,

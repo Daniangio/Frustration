@@ -44,7 +44,21 @@ class OutputConfig(StrictConfig):
 
 class FeatureConfig(StrictConfig):
     representation: Literal["aligned_cartesian", "distances"] = "aligned_cartesian"
-    selection: str = "not water and element != H"
+    selection: str = "not resname HOH WAT SOL and not element H"
+
+
+class AlignmentConfig(StrictConfig):
+    mode: Literal["all", "heavy", "selection"] = "heavy"
+    selection: str = "not element H"
+
+
+class ClusteringConfig(StrictConfig):
+    space: Literal["all", "heavy", "invariants", "selection"] = "heavy"
+    selection: str = "not element H"
+    z: float = Field(default=3, gt=0)
+    max_fit_frames: int = Field(default=5000, ge=20)
+    max_neighbors: int = Field(default=100, ge=5)
+    seed: int = Field(default=719, ge=0)
 
 
 class FrustrationConfig(StrictConfig):
@@ -58,7 +72,6 @@ class FrustrationConfig(StrictConfig):
 
 
 class KineticsConfig(StrictConfig):
-    bins_per_angle: int = Field(default=12, gt=1)
     lag_frames: list[int] = [1, 2, 5, 10]
     basin_a: list[int] = []
     basin_b: list[int] = []
@@ -81,6 +94,8 @@ class ExperimentConfig(StrictConfig):
     simulation: SimulationConfig = SimulationConfig()
     output: OutputConfig
     features: FeatureConfig = FeatureConfig()
+    alignment: AlignmentConfig = AlignmentConfig()
+    clustering: ClusteringConfig = ClusteringConfig()
     frustration: FrustrationConfig = FrustrationConfig()
     kinetics: KineticsConfig = KineticsConfig()
     adaptive: AdaptiveConfig = AdaptiveConfig()

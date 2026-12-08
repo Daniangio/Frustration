@@ -21,13 +21,21 @@ def plot_diagnostics(run: Path):
             reference, on="frame_index", suffixes=("", "_ref")
         )
         fig, axes = plt.subplots(1, 3, figsize=(13, 4), constrained_layout=True)
-        artist = axes[0].scatter(
-            np.degrees(subset.phi), np.degrees(subset.psi), c=subset.z_score, s=8, cmap="coolwarm"
-        )
-        axes[0].set(
-            xlabel="phi (degrees)", ylabel="psi (degrees)", xlim=(-180, 180), ylim=(-180, 180)
-        )
-        fig.colorbar(artist, ax=axes[0], label="Null-corrected score")
+        if {"phi", "psi"}.issubset(subset.columns):
+            artist = axes[0].scatter(
+                np.degrees(subset.phi), np.degrees(subset.psi), c=subset.state, s=8, cmap="tab20"
+            )
+            axes[0].set(
+                xlabel="phi (degrees)",
+                ylabel="psi (degrees)",
+                xlim=(-180, 180),
+                ylim=(-180, 180),
+                title="Visualization only",
+            )
+            fig.colorbar(artist, ax=axes[0], label="Density-peak basin")
+        else:
+            axes[0].scatter(subset.time_ps, subset.state, c=subset.z_score, s=8)
+            axes[0].set(xlabel="Time (ps)", ylabel="Density-peak basin")
         axes[1].scatter(subset.path_length, subset.raw_score, s=5, alpha=0.4)
         axes[1].set(xlabel="Feature path length (nm)", ylabel="Raw score")
         axes[2].scatter(subset.local_density, subset.raw_score, s=5, alpha=0.4)

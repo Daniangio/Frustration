@@ -20,7 +20,7 @@ output:
   checkpoint_stride_steps: 5000
 features:
   representation: aligned_cartesian
-  selection: "not water and element != H"
+  selection: "not resname HOH WAT SOL and not element H"
 frustration:
   horizons_ps: [0.2, 0.5, 1, 2, 5, 10]
   metrics: [path, reversal]
@@ -28,5 +28,4 @@ frustration:
   null_correlation: 0
   null_seed: 947
 kinetics:
-  bins_per_angle: 12
   lag_frames: [1, 2, 5, 10]

@@ -20,9 +20,9 @@ def plot_null_validation(output: Path):
     specifications = [
         [("mean_local_z_score", "Local diffusion"), ("mean_dynamics_z_score", "Local drift")],
         [
-            ("raw_rho_slow_transition_path", "Raw"),
-            ("local_z_rho_slow_transition_path", "Local diffusion"),
-            ("dynamics_z_rho_slow_transition_path", "Local drift"),
+            ("raw_rho_transition_path", "Raw"),
+            ("local_z_rho_transition_path", "Local diffusion"),
+            ("dynamics_z_rho_transition_path", "Local drift"),
         ],
     ]
     for axis, fields in zip(axes, specifications):
@@ -43,7 +43,7 @@ def plot_null_validation(output: Path):
         ylabel="Mean normalized score", title="Null sensitivity: mean and across-seed range"
     )
     axes[1].set(
-        ylabel="Spearman rho", title="Independent slow-path association: mean and seed range"
+        ylabel="Spearman rho", title="Independent cluster-path association: mean and seed range"
     )
     fig.suptitle("Exploratory validation; displayed ranges are not confidence intervals")
     fig.savefig(output / "local_null_diagnostics.png", dpi=160)

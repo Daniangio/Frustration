@@ -31,6 +31,8 @@ case "$backend" in
 esac
 if ((learning)); then args+=(--extra learning); fi
 uv "${args[@]}"
+# Check compiled scientific packages after dependency resolution (NumPy ABI).
+"$ROOT/.venv/bin/python" -c 'import numpy, MDAnalysis, dadapy, mdtraj, pyarrow; print("Scientific dependencies imported successfully")'
 "$ROOT/.venv/bin/frustration" doctor
 if ((verify)); then "$ROOT/.venv/bin/python" -m openmm.testInstallation; fi
 printf '\nEnvironment ready. Activate with: source %q/.venv/bin/activate\n' "$ROOT"

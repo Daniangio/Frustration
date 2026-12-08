@@ -1,9 +1,9 @@
 """Geometry-conditioned Gaussian increment controls fitted on discovery only."""
 
 import numpy as np
-from sklearn.cluster import KMeans
-from threadpoolctl import threadpool_limits
 
+from frustration_es.clustering import DensityPeakModel
+from frustration_es.config import ClusteringConfig
 from frustration_es.frustration.null_models import CovarianceGaussianNull, null_zscore
 
 
@@ -15,32 +15,43 @@ class LocalCovarianceNull:
     preserve confining forces. This is a local diffusion control, not physical MD.
     """
 
-    def __init__(self, n_clusters=8, min_increments=100, seed=719):
-        self.n_clusters, self.min_increments, self.seed = n_clusters, min_increments, seed
+    def __init__(self, z=3, min_increments=100, seed=719):
+        self.z, self.min_increments, self.seed = z, min_increments, seed
         self.cache = {}
 
-    def fit(self, trajectories):
+    def fit(self, trajectories, *, grouping_trajectories=None, clustering=None):
         trajectories = [np.asarray(z, dtype=float) for z in trajectories]
         if not trajectories or any(len(z) < 3 or not np.isfinite(z).all() for z in trajectories):
             raise ValueError("finite discovery trajectories of at least three frames required")
         positions = np.concatenate([z[:-1] for z in trajectories])
         delta = np.concatenate([np.diff(z, axis=0) for z in trajectories])
-        if self.n_clusters < 1 or len(positions) < self.n_clusters:
-            raise ValueError("invalid number of local null clusters")
-        with threadpool_limits(limits=1):
-            self.clustering = KMeans(
-                n_clusters=self.n_clusters, random_state=self.seed, n_init=10
-            ).fit(positions)
-        assignments = self.clustering.labels_
+        grouping = trajectories if grouping_trajectories is None else grouping_trajectories
+        groups = np.concatenate([z[:-1] for z in grouping])
+        if len(groups) != len(positions):
+            raise ValueError("grouping and metric trajectories must have matching frames")
+        self.clustering = clustering or DensityPeakModel(
+            ClusteringConfig(z=self.z, seed=self.seed)
+        ).fit(groups)
+        self.n_clusters = self.clustering.n_clusters
+        assignments = self.clustering.predict(groups)
+        self.assignments_ = assignments
+        self.centers_ = np.array(
+            [
+                (
+                    positions[assignments == c].mean(axis=0)
+                    if np.any(assignments == c)
+                    else positions.mean(axis=0)
+                )
+                for c in range(self.n_clusters)
+            ]
+        )
         self.models, self.support_radii, self.counts, self.fallback = [], [], [], []
         global_model = CovarianceGaussianNull(seed=self.seed).fit(trajectories)
         for cluster in range(self.n_clusters):
             mask = assignments == cluster
             self.counts.append(int(mask.sum()))
-            distance = np.linalg.norm(
-                positions[mask] - self.clustering.cluster_centers_[cluster], axis=1
-            )
-            self.support_radii.append(float(np.quantile(distance, 0.99)))
+            distance = np.linalg.norm(positions[mask] - self.centers_[cluster], axis=1)
+            self.support_radii.append(float(np.quantile(distance, 0.99)) if len(distance) else 0.0)
             if mask.sum() < self.min_increments:
                 self.models.append(global_model)
                 self.fallback.append(True)
@@ -74,14 +85,25 @@ class LocalCovarianceNull:
         self.cache.clear()
         return self
 
-    def score(self, anchor_features, raw_scores, metric, horizon_steps, n_samples=256):
+    def score(
+        self,
+        anchor_features,
+        raw_scores,
+        metric,
+        horizon_steps,
+        n_samples=256,
+        *,
+        grouping_features=None,
+    ):
         if not hasattr(self, "models"):
             raise ValueError("fit local nulls on discovery data first")
         features = np.asarray(anchor_features)
         raw = np.asarray(raw_scores)
         if len(features) != len(raw):
             raise ValueError("one raw score per anchor is required")
-        clusters = self.clustering.predict(features)
+        clusters = self.clustering.predict(
+            features if grouping_features is None else grouping_features
+        )
         means, stds = np.empty(len(raw)), np.empty(len(raw))
         for cluster in np.unique(clusters):
             key = (int(cluster), metric.name, horizon_steps, n_samples)
@@ -91,7 +113,7 @@ class LocalCovarianceNull:
                 )
             mean, std = self.cache[key]
             means[clusters == cluster], stds[clusters == cluster] = mean, std
-        distance = np.linalg.norm(features - self.clustering.cluster_centers_[clusters], axis=1)
+        distance = np.linalg.norm(features - self.centers_[clusters], axis=1)
         z = np.empty(len(raw))
         for cluster in np.unique(clusters):
             mask = clusters == cluster
@@ -107,6 +129,7 @@ class LocalCovarianceNull:
     def metadata(self):
         return {
             "clusters": self.n_clusters,
+            "clustering": self.clustering.metadata(),
             "seed": self.seed,
             "increment_counts": self.counts,
             "lag_one_correlations": [model.correlation for model in self.models],

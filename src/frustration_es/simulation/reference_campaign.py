@@ -76,6 +76,8 @@ def augment_reference_campaign(campaign: Path, discovery_seeds=(), validation_se
     root = campaign.resolve()
     path = root / "reference_campaign.json"
     manifest = json.loads(path.read_text())
+    if manifest.get("kind") == "reanalysis":
+        raise ValueError("reanalysis views cannot launch new replicas; use a simulation campaign")
     if manifest["status"] != "complete":
         raise ValueError("only a completed campaign can be augmented")
     additions = {"discovery": list(discovery_seeds), "validation": list(validation_seeds)}

@@ -26,7 +26,9 @@ while true; do
         '8) Assess an independent reference campaign' \
         '9) Pressure-equilibrate solvent and export an NVT starting box' \
         '10) Validate core kinetics and local null controls' \
-        '11) Add independent discovery/validation replicas' '0) Exit'
+        '11) Add independent discovery/validation replicas' \
+        '12) Configure alignment, clustering space and ADP Z' \
+        '13) Reanalyze a campaign with new settings (reuse saved MD)' '0) Exit'
     read -r -p 'Choice: ' choice || exit 0
     case "$choice" in
         1) "$CLI" prepare --config configs/ala2_reference.yaml ;;
@@ -77,6 +79,17 @@ while true; do
             read -r -a validation <<< "$seed_text"
             "$CLI" augment-reference --campaign "$campaign" --discovery-seeds "${discovery[@]}" \
                 --validation-seeds "${validation[@]}" ;;
+        12) printf '%s\n' 'MDAnalysis examples: all; not element H; protein and backbone;' \
+                'resname ACE ALA NME and not element H; resid 1:10 and name N CA C O' \
+                'All/heavy include solvent. Invariants are pairwise distances on your selection.'
+            read -r -p 'Base config [configs/ala2_equilibrated_reference.yaml]: ' config
+            read -r -p 'New config output [configs/custom_analysis.yaml]: ' configured
+            "$CLI" configure --config "${config:-configs/ala2_equilibrated_reference.yaml}" \
+                --output "${configured:-configs/custom_analysis.yaml}" ;;
+        13) read -r -p 'Existing campaign directory: ' campaign
+            read -r -p 'Analysis config (use option 12 to create one): ' config
+            read -r -p 'New reanalysis campaign directory: ' output
+            "$CLI" reanalyze-campaign --campaign "$campaign" --config "$config" --output "$output" ;;
         0) exit 0 ;;
         *) printf '%s\n' 'Choose a listed number.' ;;
     esac

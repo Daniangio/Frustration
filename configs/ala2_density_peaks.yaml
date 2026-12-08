@@ -1,0 +1,33 @@
+# Explicit solute-only example; library defaults use all heavy atoms, including solvent.
+system:
+  topology: ../data/prepared/ala2_water_equilibrated.pdb
+simulation:
+  platform: CUDA
+  precision: mixed
+  device_index: '1'
+  temperature_K: 300
+  timestep_fs: 2
+  friction_per_ps: 1
+  production_steps: 500000
+  equilibration_steps: 50000
+output:
+  directory: ../runs/ala2_density_peaks
+  trajectory_stride_steps: 50
+  checkpoint_stride_steps: 50000
+kinetics:
+  lag_frames:
+  - 10
+  - 50
+  - 100
+  - 200
+  - 500
+alignment:
+  mode: selection
+  selection: resname ACE ALA NME and not element H
+clustering:
+  space: selection
+  selection: resname ACE ALA NME and not element H
+  z: 3
+  max_fit_frames: 5000
+  max_neighbors: 100
+  seed: 719

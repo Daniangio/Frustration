@@ -1,6 +1,6 @@
 """Exploratory validation across trajectories, with a permanently excluded test group.
 
-Independent coarse-grid escape probabilities are diagnostics of local persistence,
+Independent density-peak basin escape probabilities are diagnostics of local persistence,
 not validated metastable MFPTs or transition-state labels. This module never
 promotes a positive result to a scientific go/no-go pass automatically.
 """
@@ -116,21 +116,25 @@ def assess_reference_campaign(campaign: Path, output: Path, settings=ScreeningCo
         raise ValueError("nonempty discovery and validation groups required")
     # No test file is opened, including its labels, features or reference angles.
     relevant = discovery + validation
-    references = {run: pd.read_parquet(run / "reference_frames.parquet") for run in relevant}
     configs = {run: json.loads((run / "system_metadata.json").read_text()) for run in relevant}
     if len({meta["topology_sha256"] for meta in configs.values()}) != 1:
         raise ValueError("screened trajectories must share one topology")
     from frustration_es.config import load_config
 
     experiment = load_config(discovery[0] / "config.yaml")
-    n_states = experiment.kinetics.bins_per_angle**2
+    output.mkdir(parents=True, exist_ok=False)
+    from frustration_es.kinetics.reference import campaign_basins
+
+    basins, references, _ = campaign_basins(discovery, validation, experiment, output)
+    n_states = basins.n_clusters
     dt = float(np.median(np.diff(references[discovery[0]].time_ps)))
     for run in relevant:
         other = load_config(run / "config.yaml")
         if (
             other.system != experiment.system
             or other.features != experiment.features
-            or other.kinetics.bins_per_angle != experiment.kinetics.bins_per_angle
+            or other.clustering != experiment.clustering
+            or other.alignment != experiment.alignment
             or other.frustration != experiment.frustration
         ):
             raise ValueError("screened system/representation/null configurations differ")
@@ -144,7 +148,6 @@ def assess_reference_campaign(campaign: Path, output: Path, settings=ScreeningCo
         raise ValueError("primary horizon is absent from configured labels")
     if settings.primary_metric not in experiment.frustration.metrics:
         raise ValueError("primary metric is absent from configured labels")
-    output.mkdir(parents=True, exist_ok=False)
     write_json(output / "screening_config.json", asdict(settings))
     write_json(output / "software_versions.json", versions())
     train_states = [references[run].state.to_numpy() for run in discovery]
@@ -161,7 +164,7 @@ def assess_reference_campaign(campaign: Path, output: Path, settings=ScreeningCo
             {
                 "run": str(run),
                 "role": "discovery" if run in discovery else "validation",
-                "visited_grid_cells": int(np.count_nonzero(population)),
+                "visited_basins": int(np.count_nonzero(population)),
                 "js_to_discovery_population": float(
                     jensenshannon(population, train_population) ** 2
                 ),
@@ -228,7 +231,7 @@ def assess_reference_campaign(campaign: Path, output: Path, settings=ScreeningCo
             settings.min_reference_exits,
         )
         persistence_proxy = lag_ps / exit_probability
-        result = {"covered_reference_cells": int(np.isfinite(exit_probability).sum())}
+        result = {"covered_reference_basins": int(np.isfinite(exit_probability).sum())}
         try:
             active, transition = estimate_msm(counts)
             result.update(
@@ -294,7 +297,7 @@ def assess_reference_campaign(campaign: Path, output: Path, settings=ScreeningCo
         },
         "total_analyzed_production_ps": sum(item["duration_ps"] for item in physical.values()),
         "limitations": [
-            "Coarse grid persistence is not a bottleneck or metastable MFPT.",
+            "Density-peak cluster persistence is not a bottleneck or metastable MFPT.",
             "Shuffle percentiles are descriptive, not confidence intervals.",
             f"Validation seeds: {len(validation)}; no scientific gate passes automatically.",
         ],
@@ -311,6 +314,9 @@ def _plot_assessment(references, discovery, validation, screening, kinetic, outp
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    from frustration_es.plotting.basins import display_run_name, plot_basin_projection
+
+    plot_basin_projection(references, output)
     total = len(discovery) + len(validation)
     columns = min(5, total)
     rows = (total + columns - 1) // columns
@@ -324,43 +330,25 @@ def _plot_assessment(references, discovery, validation, screening, kinetic, outp
         squeeze=False,
     )
     axes = grid.ravel()
-    maximum = max(
-        np.histogram2d(
-            np.degrees(references[run].phi),
-            np.degrees(references[run].psi),
-            bins=36,
-            range=[[-180, 180], [-180, 180]],
-        )[0].max()
-        / len(references[run])
-        for run in discovery + validation
-    )
     for axis, run in zip(axes, discovery + validation):
-        table = references[run]
-        histogram = axis.hist2d(
-            np.degrees(table.phi),
-            np.degrees(table.psi),
-            bins=36,
-            range=[[-180, 180], [-180, 180]],
-            cmap="magma",
-            weights=np.full(len(table), 1 / len(table)),
-            vmin=0,
-            vmax=maximum,
+        counts = references[run].state.value_counts().sort_index()
+        axis.bar(counts.index, counts / counts.sum())
+        axis.set(
+            title=display_run_name(run), xlabel="Density-peak basin", ylabel="Fraction of frames"
         )
-        duration = table.time_ps.iloc[-1] - table.time_ps.iloc[0]
-        axis.set(title=f"{run.name}\n{duration:g} ps", xlabel="phi (degrees)")
-    for axis in axes[::columns]:
-        axis.set_ylabel("psi (degrees)")
     for axis in axes[total:]:
         axis.set_visible(False)
-    fig.colorbar(histogram[3], ax=list(axes[:total]), label="Fraction of saved frames per cell")
-    fig.suptitle("Independent unbiased runs: empirical occupancy")
+    fig.suptitle("Independent unbiased runs: high-dimensional basin occupancy")
     fig.savefig(output / "occupancy.png", dpi=160)
     plt.close(fig)
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), constrained_layout=True)
     for (run, metric), table in screening.groupby(["run", "metric"]):
         table = table[table.reference_lag_ps == settings.primary_reference_lag_ps]
         axes[0].plot(
-            table.horizon_ps, table.rho_persistence_proxy, "o-", label=f"{Path(run).name}, {metric}"
+            table.horizon_ps,
+            table.rho_persistence_proxy,
+            "o-",
+            label=f"{display_run_name(Path(run))}, {metric}",
         )
     axes[0].set(
         xscale="log",

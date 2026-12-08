@@ -26,7 +26,7 @@ def main(argv=None):
     for name, help_text in {
         "simulate": "Minimize, equilibrate, run unbiased MD and save provenance",
         "analyze": "Extract invariant features and write frustration labels",
-        "reference": "Build independent phi/psi grid kinetic diagnostics",
+        "reference": "Build high-dimensional density-peak basin kinetic diagnostics",
         "plot": "Generate diagnostic PNG figures",
         "experiment": "Run simulation, labels, independent reference and plotting",
         "campaign": "Launch an adaptive campaign from completed trajectories",
@@ -72,6 +72,18 @@ def main(argv=None):
     )
     kinetics.add_argument("--campaign", type=Path, required=True)
     kinetics.add_argument("--output", type=Path, required=True)
+    reanalyze = commands.add_parser(
+        "reanalyze-campaign",
+        help="Rebuild features in a new directory using existing MD; test data excluded",
+    )
+    reanalyze.add_argument("--campaign", type=Path, required=True)
+    reanalyze.add_argument("--config", type=Path, required=True)
+    reanalyze.add_argument("--output", type=Path, required=True)
+    configure = commands.add_parser(
+        "configure", help="Interactively choose alignment and clustering settings"
+    )
+    configure.add_argument("--config", type=Path, required=True)
+    configure.add_argument("--output", type=Path, required=True)
     equilibrate = commands.add_parser(
         "equilibrate", help="Pressure-equilibrate solvent and export a common starting PDB"
     )
@@ -102,6 +114,16 @@ def main(argv=None):
                 )
             logger.info("openmmplumed: %s", bool(importlib.util.find_spec("openmmplumed")))
             logger.info("torch: %s", bool(importlib.util.find_spec("torch")))
+            return
+        if args.command == "configure":
+            from frustration_es.interactive import configure_analysis
+
+            configure_analysis(args.config, args.output)
+            return
+        if args.command == "reanalyze-campaign":
+            from frustration_es.analysis.reanalyze import reanalyze_campaign
+
+            reanalyze_campaign(args.campaign, args.output, load_config(args.config))
             return
         if args.command == "benchmark":
             from frustration_es.analysis.benchmark import summarize_runs

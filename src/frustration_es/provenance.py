@@ -18,7 +18,16 @@ def write_json(path: Path, value) -> None:
 
 def versions() -> dict:
     result = {"python": platform.python_version(), "hostname": socket.gethostname()}
-    for package in ("frustration-es", "openmm", "numpy", "mdtraj", "h5py", "torch"):
+    for package in (
+        "frustration-es",
+        "openmm",
+        "numpy",
+        "mdtraj",
+        "MDAnalysis",
+        "dadapy",
+        "h5py",
+        "torch",
+    ):
         try:
             result[package] = version(package)
         except PackageNotFoundError:

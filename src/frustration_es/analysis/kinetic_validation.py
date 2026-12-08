@@ -15,13 +15,10 @@ from frustration_es.config import load_config
 from frustration_es.frustration.local_dynamics import LocalGaussianDynamicsNull
 from frustration_es.frustration.local_null import LocalCovarianceNull
 from frustration_es.kinetics.cores import (
-    PeriodicCoreModel,
     committed_transition_events,
     core_transition_counts,
     first_passages,
-    last_visited_core,
     restricted_mean_passage,
-    slow_core_partition,
     transition_path_frames,
 )
 from frustration_es.kinetics.msm import estimate_msm, implied_timescales
@@ -34,11 +31,10 @@ logger = logging.getLogger(__name__)
 class KineticValidationConfig:
     lags_ps: tuple[float, ...] = (1, 5, 10, 20, 50, 100)
     passage_cutoff_ps: float = 200
-    local_null_clusters: int = 8
     local_null_samples: int = 256
     screened_horizons_ps: tuple[float, ...] = (1, 2)
     evaluation_spacing_ps: float = 10
-    minimum_grid_visits: int = 20
+    minimum_reference_visits: int = 20
     seed: int = 719
 
     def __post_init__(self):
@@ -49,9 +45,8 @@ class KineticValidationConfig:
             or any(not np.isfinite(h) or h <= 0 for h in self.screened_horizons_ps)
             or self.passage_cutoff_ps <= 0
             or self.evaluation_spacing_ps <= 0
-            or self.local_null_clusters < 1
             or self.local_null_samples < 32
-            or self.minimum_grid_visits < 1
+            or self.minimum_reference_visits < 1
         ):
             raise ValueError("invalid validation lags, horizons, counts or null settings")
 
@@ -98,27 +93,33 @@ def validate_kinetics(campaign: Path, output: Path, settings=KineticValidationCo
             config.system != reference_config.system
             or config.features != reference_config.features
             or config.frustration != reference_config.frustration
-            or config.kinetics.bins_per_angle != reference_config.kinetics.bins_per_angle
+            or config.clustering != reference_config.clustering
+            or config.alignment != reference_config.alignment
         ):
             raise ValueError(f"incompatible reference configurations in {run}")
         for field in ("temperature_K", "pressure_bar", "timestep_fs", "friction_per_ps"):
             if getattr(config.simulation, field) != getattr(reference_config.simulation, field):
                 raise ValueError(f"incompatible physical parameter {field}")
-    frames = {run: pd.read_parquet(run / "reference_frames.parquet") for run in relevant}
+    output.mkdir(parents=True, exist_ok=False)
+    from frustration_es.kinetics.reference import campaign_basins
+
+    basins, frames, clustering_features = campaign_basins(
+        train, validation, reference_config, output
+    )
     dt = float(np.median(np.diff(frames[train[0]].time_ps)))
     if any(not np.allclose(np.diff(table.time_ps), dt) for table in frames.values()):
         raise ValueError("matching uniform saved intervals required")
     if any(lag <= 0 or not np.isclose(lag / dt, round(lag / dt)) for lag in settings.lags_ps):
         raise ValueError("kinetic lags must be complete positive saved intervals")
-    output.mkdir(parents=True, exist_ok=False)
     write_json(output / "config.json", asdict(settings))
     write_json(output / "software_versions.json", versions())
-    angles = {run: table[["phi", "psi"]].to_numpy() for run, table in frames.items()}
-    cores = PeriodicCoreModel().fit(np.concatenate([angles[run] for run in train]))
-    membership = {run: cores.assign(values) for run, values in angles.items()}
-    committed = {run: last_visited_core(values) for run, values in membership.items()}
-    n_cores = len(cores.centers)
-    write_json(output / "core_model.json", {**cores.metadata(), "fit_runs": list(map(str, train))})
+    # Full density-peak clusters define the kinetic basins. ADP halo is only
+    # used to identify excursions between these same basins for path diagnostics.
+    membership = {run: table.state.to_numpy() for run, table in frames.items()}
+    core_membership = {run: table.core.to_numpy() for run, table in frames.items()}
+    committed = membership
+    n_cores = basins.n_clusters
+    write_json(output / "core_model.json", {**basins.metadata(), "fit_runs": list(map(str, train))})
     rows, lag_rows = [], []
     for run in relevant:
         states = membership[run]
@@ -199,102 +200,64 @@ def validate_kinetics(campaign: Path, output: Path, settings=KineticValidationCo
                 row["restricted_mean_passage_ps"] = None
             passages.append(row)
     write_json(output / "restricted_passages.json", passages)
-    macro_membership = None
-    try:
-        active, partition_matrix = estimate_msm(
-            core_transition_counts([committed[run] for run in train], n_cores, round(10 / dt))
-        )
-        if len(active) != n_cores:
-            raise ValueError("slow partition requires all learned cores in one recurrent component")
-        partition, eigenvalue = slow_core_partition(partition_matrix)
-        mapping = np.empty(n_cores, dtype=int)
-        mapping[active] = partition
-        macro_membership = {
-            run: np.where(membership[run] >= 0, mapping[np.maximum(membership[run], 0)], -1)
-            for run in relevant
-        }
-        write_json(
-            output / "slow_partition.json",
-            {
-                "core_to_macrostate": mapping.tolist(),
-                "discovery_lag_ps": 10,
-                "eigenvalue": eigenvalue,
-                "method": "Midpoint split of discovery-only slowest real right eigenvector",
-            },
-        )
-        macro_rows = []
-        for source, target in ((0, 1), (1, 0)):
-            for run in relevant:
-                durations, observed = first_passages(
-                    macro_membership[run], frames[run].time_ps.to_numpy(), source, target
-                )
-                macro_rows.append(
-                    {
-                        "run": str(run),
-                        "source": source,
-                        "target": target,
-                        "completed_passages": int(observed.sum()),
-                        "right_censored": int(len(observed) - observed.sum()),
-                    }
-                )
-        pd.DataFrame(macro_rows).to_csv(output / "slow_basin_passages.csv", index=False)
-    except ValueError as exc:
-        write_json(output / "slow_partition.json", {"unavailable": str(exc)})
-    # Transition-path probability is estimated only from completed discovery excursions.
-    n_grid = reference_config.kinetics.bins_per_angle**2
-    visits, path_visits = np.zeros(n_grid), np.zeros(n_grid)
+    # Learn a high-dimensional neighborhood estimate of completed transition-path
+    # occupancy. No angle grid, geometric radius, or extra macro-basin split.
+    from scipy.spatial import cKDTree
+
+    reference_x, reference_y = [], []
     for run in train:
-        path, eligible = transition_path_frames(membership[run])
-        grid = frames[run].state.to_numpy()
-        visits += np.bincount(grid[eligible], minlength=n_grid)
-        path_visits += np.bincount(grid[path], minlength=n_grid)
-    path_probability = np.full(n_grid, np.nan)
-    np.divide(
-        path_visits, visits, out=path_probability, where=visits >= settings.minimum_grid_visits
-    )
+        path, eligible = transition_path_frames(core_membership[run])
+        reference_x.append(clustering_features[run][eligible])
+        reference_y.append(path[eligible].astype(float))
+    reference_x = np.concatenate(reference_x)
+    reference_y = np.concatenate(reference_y)
+    targets = {run: np.full(len(frames[run]), np.nan) for run in relevant}
+    if (
+        basins.n_clusters > 1
+        and reference_y.sum() > 0
+        and len(reference_x) >= settings.minimum_reference_visits
+    ):
+        tree = cKDTree(reference_x)
+        k = min(max(20, settings.minimum_reference_visits), len(reference_x))
+        for run in validation:
+            _, neighbors = tree.query(clustering_features[run], k=k)
+            targets[run] = reference_y[neighbors].mean(axis=1)
     np.savez(
         output / "independent_transition_path_reference.npz",
-        visits=visits,
-        path_visits=path_visits,
-        path_probability=path_probability,
+        coordinates=reference_x,
+        path_indicator=reference_y,
     )
-    slow_probability = np.full(n_grid, np.nan)
-    if macro_membership is not None:
-        slow_visits, slow_path_visits = np.zeros(n_grid), np.zeros(n_grid)
-        for run in train:
-            path, eligible = transition_path_frames(macro_membership[run])
-            grid = frames[run].state.to_numpy()
-            slow_visits += np.bincount(grid[eligible], minlength=n_grid)
-            slow_path_visits += np.bincount(grid[path], minlength=n_grid)
-        np.divide(
-            slow_path_visits,
-            slow_visits,
-            out=slow_probability,
-            where=slow_visits >= settings.minimum_grid_visits,
-        )
-        np.savez(
-            output / "independent_slow_transition_path_reference.npz",
-            visits=slow_visits,
-            path_visits=slow_path_visits,
-            path_probability=slow_probability,
-        )
+    write_json(
+        output / "transition_path_reference.json",
+        {
+            "basins": "ADP clusters; ADP halo supplies between-basin excursions",
+            "estimator": "mean path indicator of nearest discovery-only feature neighbors",
+            "eligible_discovery_frames": len(reference_y),
+            "transition_path_frames": int(reference_y.sum()),
+            "limitation": "Undefined with insufficient eligible frames; a single cluster has no inter-basin path target.",
+        },
+    )
     features = {}
     for run in relevant:
         with h5py.File(run / "features.h5") as handle:
             features[run] = handle["features"][:]
-    local_null = LocalCovarianceNull(settings.local_null_clusters, seed=settings.seed).fit(
-        [features[run] for run in train]
+    fitting = {
+        "grouping_trajectories": [clustering_features[r] for r in train],
+        "clustering": basins,
+    }
+    local_null = LocalCovarianceNull(seed=settings.seed).fit(
+        [features[r] for r in train], **fitting
     )
-    local_dynamics = LocalGaussianDynamicsNull(
-        settings.local_null_clusters, seed=settings.seed
-    ).fit([features[run] for run in train])
+    local_dynamics = LocalGaussianDynamicsNull(seed=settings.seed).fit(
+        [features[r] for r in train], **fitting
+    )
     write_json(
         output / "local_dynamics_null.json",
         {**local_dynamics.metadata(), "fit_runs": list(map(str, train))},
     )
     np.savez(
         output / "local_dynamics_coefficients.npz",
-        centers=local_dynamics.clustering.cluster_centers_,
+        centers=local_dynamics.centers_,
         flows=np.array(local_dynamics.flows),
         offsets=np.array(local_dynamics.offsets),
         noise_roots=np.array(local_dynamics.noise_roots),
@@ -318,21 +281,21 @@ def validate_kinetics(campaign: Path, output: Path, settings=KineticValidationCo
                 METRICS[name](),
                 round(horizon / dt),
                 settings.local_null_samples,
+                grouping_features=clustering_features[run][indices],
             )
-            target = path_probability[frames[run].state.to_numpy()[indices]]
-            slow_target = slow_probability[frames[run].state.to_numpy()[indices]]
+            target = targets[run][indices]
             dynamics_result = local_dynamics.score(
                 features[run][indices],
                 sample.raw_score.to_numpy(),
                 METRICS[name](),
                 round(horizon / dt),
                 settings.local_null_samples,
+                grouping_features=clustering_features[run][indices],
             )
             sample["local_z_score"] = result["z_score"]
             sample["dynamics_z_score"] = dynamics_result["z_score"]
             sample["outside_training_support"] = result["outside_99pct_training_radius"]
             sample["independent_path_probability"] = target
-            sample["independent_slow_path_probability"] = slow_target
             sample["run"] = str(run)
             samples.append(sample)
             score_rows.append(
@@ -342,16 +305,11 @@ def validate_kinetics(campaign: Path, output: Path, settings=KineticValidationCo
                     "horizon_ps": horizon,
                     "anchors": len(sample),
                     "reference_coverage": float(np.isfinite(target).mean()),
-                    "slow_reference_coverage": float(np.isfinite(slow_target).mean()),
                     "outside_training_support_fraction": float(
                         sample.outside_training_support.mean()
                     ),
                     "raw_rho_transition_path": safe_spearman(sample.raw_score, target),
-                    "raw_rho_slow_transition_path": safe_spearman(sample.raw_score, slow_target),
                     "local_z_rho_transition_path": safe_spearman(sample.local_z_score, target),
-                    "local_z_rho_slow_transition_path": safe_spearman(
-                        sample.local_z_score, slow_target
-                    ),
                     "dynamics_z_rho_transition_path": safe_spearman(
                         sample.dynamics_z_score, target
                     ),
@@ -362,9 +320,6 @@ def validate_kinetics(campaign: Path, output: Path, settings=KineticValidationCo
                         sample.local_z_score, sample.path_length
                     ),
                     "mean_local_z_score": float(sample.local_z_score.mean()),
-                    "dynamics_z_rho_slow_transition_path": safe_spearman(
-                        sample.dynamics_z_score, slow_target
-                    ),
                     "mean_dynamics_z_score": float(sample.dynamics_z_score.mean()),
                 }
             )
@@ -378,9 +333,6 @@ def validate_kinetics(campaign: Path, output: Path, settings=KineticValidationCo
             "raw_rho_transition_path",
             "local_z_rho_transition_path",
             "dynamics_z_rho_transition_path",
-            "raw_rho_slow_transition_path",
-            "local_z_rho_slow_transition_path",
-            "dynamics_z_rho_slow_transition_path",
         ):
             values = table[field].to_numpy(dtype=float)
             if np.isfinite(values).all() and len(values) == len(validation):
@@ -415,25 +367,28 @@ def validate_kinetics(campaign: Path, output: Path, settings=KineticValidationCo
             ],
         },
     )
-    _plot_validation(cores, frames, train, lag_rows, score_rows, output)
+    _plot_validation(basins, frames, train, lag_rows, score_rows, output)
     logger.info("Validated reference diagnostics in %s; held-out test data excluded", output)
     return output
 
 
-def _plot_validation(cores, frames, train, lag_rows, score_rows, output):
+def _plot_validation(basins, frames, train, lag_rows, score_rows, output):
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    from frustration_es.plotting.basins import plot_basin_projection
+
+    plot_basin_projection(frames, output)
     fig, axes = plt.subplots(1, 3, figsize=(15, 4), constrained_layout=True)
-    angles = np.concatenate([frames[run][["phi", "psi"]].to_numpy() for run in train])
-    axes[0].hist2d(*np.degrees(angles).T, bins=36, range=[[-180, 180], [-180, 180]], cmap="magma")
-    for index, center in enumerate(np.degrees(cores.centers)):
-        axes[0].scatter(*center, c="cyan", marker="x")
-        axes[0].annotate(str(index), center, color="cyan")
+    labels = np.concatenate([frames[run].state.to_numpy() for run in train])
+    counts = np.bincount(labels, minlength=basins.n_clusters)
+    axes[0].bar(np.arange(len(counts)), counts / counts.sum())
     axes[0].set(
-        xlabel="phi (degrees)", ylabel="psi (degrees)", title="Discovery-only density cores"
+        xlabel="Density-peak basin",
+        ylabel="Fraction of frames",
+        title="Discovery-only high-dimensional clusters",
     )
     for mode in range(3):
         points = [
@@ -444,7 +399,7 @@ def _plot_validation(cores, frames, train, lag_rows, score_rows, output):
         if points:
             axes[1].plot(*zip(*points), "o-", label=f"Mode {mode + 1}")
     axes[1].set(
-        xlabel="Lag (ps)", ylabel="Implied timescale (ps)", title="Core process, not raw grid cells"
+        xlabel="Lag (ps)", ylabel="Implied timescale (ps)", title="Density-peak basin process"
     )
     if axes[1].get_legend_handles_labels()[0]:
         axes[1].legend()

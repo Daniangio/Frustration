@@ -13,7 +13,8 @@ import pandas as pd
 from frustration_es.analysis.pipeline import compute_labels
 from frustration_es.config import load_config
 from frustration_es.enhanced_sampling.selectors import SELECTORS, Candidate
-from frustration_es.features.representation import AlignedCartesianEncoder, DistanceEncoder
+from frustration_es.features.alignment import align_frames
+from frustration_es.features.representation import DistanceEncoder
 from frustration_es.provenance import file_hash, versions, write_json
 from frustration_es.simulation.runner import run_simulation
 
@@ -40,11 +41,8 @@ def endpoint_pool(runs, config):
     # One fixed alignment reference across all candidate trajectories is essential.
     with h5py.File(Path(runs[0]) / "features.h5", "r") as handle:
         reference = handle["reference"][:]
-    encoder = (
-        AlignedCartesianEncoder(reference)
-        if config.features.representation == "aligned_cartesian"
-        else DistanceEncoder()
-    )
+        fitting = handle["alignment_atom_indices"][:]
+        selected = handle["atom_indices"][:]
     for path in sorted(map(Path, runs)):
         labels = pd.read_parquet(path / "labels.parquet")
         table = labels[
@@ -63,12 +61,17 @@ def endpoint_pool(runs, config):
         if config.system.periodic:
             trajectory.unitcell_vectors = box.astype(np.float32)
             trajectory.make_molecules_whole(inplace=True)
-        selected = topology.select(config.features.selection)
+        aligned = align_frames(trajectory.xyz, reference, fitting)[:, selected]
+        encoded = (
+            aligned.reshape(len(aligned), -1)
+            if config.features.representation == "aligned_cartesian"
+            else DistanceEncoder().transform(aligned)
+        )
         candidates.append(
             Candidate(
                 str(path / "trajectory.h5"),
                 frame,
-                encoder.transform(trajectory.xyz[:, selected])[0],
+                encoded[0],
                 float(row.z_score),
             )
         )
@@ -200,7 +203,7 @@ def validate_initial_runs(config, runs):
         for field in ("temperature_K", "pressure_bar", "timestep_fs", "friction_per_ps"):
             if getattr(parent.simulation, field) != getattr(config.simulation, field):
                 raise ValueError(f"initial {field} differs from campaign: {run}")
-        if parent.features != config.features:
+        if parent.features != config.features or parent.alignment != config.alignment:
             raise ValueError(f"initial feature representation differs from campaign: {run}")
         if parent.frustration != config.frustration:
             raise ValueError(f"initial frustration/null settings differ from campaign: {run}")

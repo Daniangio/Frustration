@@ -6,15 +6,18 @@ handles invariant representations, trajectory frustration, independent evaluatio
 adaptive allocation, plotting and experiment provenance.
 
 The implemented workflow is **explicit-water Ala2 → invariant features → path and
-reversal scores → null correction → independent phi/psi diagnostics and plots**.
+reversal scores → null correction → high-dimensional density-peak basins and plots**.
 Adaptive controllers and matched-budget launch infrastructure are also available.
 The scientific hypothesis is unvalidated. MLP/OPES/protein experiments remain later
 milestones, as required by the project specifications.
 
-The latest **11 ns pressure-equilibrated reference screen** found no reproducible
-positive bottleneck association for the tested path/reversal definitions. This
-does not justify learned biasing yet; see the
-[results and diagnostic report](reports/milestone_1_equilibrated_reference.md).
+The earlier **11 ns pressure-equilibrated reference screen** used angle-based basin
+references. Those results are historical and do not establish conclusions for the
+current density-peak basin definition; see the
+[historical diagnostic report](reports/milestone_1_equilibrated_reference.md).
+Current kinetic basins are DADAPy clusters in the user-selected molecular space.
+The [density-peak reanalysis report](reports/milestone_1_density_peaks.md) records
+the updated implementation and results.
 
 ## Quick start
 
@@ -47,6 +50,102 @@ are not part of this milestone. Run the setup script again to change extras.
 The shell menu uses the existing `.venv` directly so selected extras remain installed.
 If using uv yourself, preserve extras, e.g. `uv run --extra cuda12 frustration doctor`.
 A plain `uv sync` can remove optional packages.
+
+## Alignment and density-peak clustering
+
+Choose settings interactively with menu **12**, then use the generated YAML for
+experiments or reanalysis. Menu **13** rebuilds analysis from saved trajectories.
+
+```bash
+.venv/bin/frustration configure --config configs/ala2_equilibrated_reference.yaml \
+  --output configs/custom_analysis.yaml
+```
+
+Alignment, frustration features and clustering features are independent choices:
+
+```yaml
+alignment:
+  mode: heavy                 # all | heavy | selection
+  selection: "protein and backbone"  # used only for mode: selection
+features:
+  representation: aligned_cartesian  # or distances
+  selection: "not resname HOH WAT SOL and not element H"
+clustering:
+  space: heavy                # all | heavy | invariants | selection
+  selection: "not element H"  # used for invariants or selection
+  z: 3                        # ADP merging significance; no cluster count
+  max_fit_frames: 5000         # seeded discovery subsample, not number of clusters
+  max_neighbors: 100
+  seed: 719
+```
+
+`all` means every topology atom; `heavy` means `not element H`. **Both include
+solvent**. To fit or cluster only the capped Ala2 peptide, use `mode: selection`
+and/or `space: selection` with `resname ACE ALA NME and not element H`.
+[configs/ala2_density_peaks.yaml](configs/ala2_density_peaks.yaml) is this explicit
+solute-only example. Default clustering remains all heavy atoms.
+
+Every atom selection uses the [MDAnalysis selection language](https://docs.mdanalysis.org/stable/documentation_pages/selections.html).
+Examples shown by the interactive runner:
+
+| Selection | Atoms |
+| --- | --- |
+| `all` | Entire system |
+| `not element H` | Heavy atoms, including solvent oxygen |
+| `protein and backbone` | Recognized protein backbone atoms |
+| `resname ACE ALA NME and not element H` | Capped Ala2 heavy atoms |
+| `resid 1:10 and name N CA C O` | Named backbone atoms in residues 1–10 |
+| `not resname HOH WAT SOL and not element H` | Heavy atoms excluding named water residues |
+
+Selections are evaluated once on the PDB reference, in topology order; `resid`
+uses PDB residue numbers and `index` is zero-based. Alignment requires at least
+three selected atoms and transforms the entire frame using the fitted rotation
+and translation. Clustering then uses its own atom set. `invariants` means all
+pairwise interatomic distances on `clustering.selection`, removing rigid motions;
+it requires at least two atoms and grows quadratically with atom count. Coordinate
+spaces use aligned Cartesian coordinates. Molecules are made whole before these
+transforms; different solvent molecules are not unwrapped into one global object.
+Solvent identity, diffusion and imaging can dominate a whole-system clustering;
+choose a molecular selection when investigating solute conformations.
+
+DADAPy uses PAk density, a 2NN intrinsic-dimension estimate, and ADP clustering.
+`z: 3` is the default; larger Z merges peaks more aggressively. Its exact branch is
+[`cluster_predict_develop`](https://github.com/sissa-data-science/DADApy/tree/cluster_predict_develop),
+matching [PHASE's dependency](https://github.com/limresgrp/PHASE/blob/master/requirements.txt).
+`uv.lock` fixes commit `92ddab857f71c088cadac94fec759086e8a3f03d`. This branch
+requires NumPy <2; compatible NumPy, MDTraj and PyArrow versions are locked.
+Supported Python versions are 3.11 and 3.12. DADAPy is a core CPU dependency;
+OpenMM GPU installation remains optional through `--backend cuda12|cuda13`.
+
+The campaign evaluators (`assess`, `validate-kinetics`) fit one shared model using discovery trajectories only, with a seeded
+maximum of 5,000 distinct fitting frames by default. Other frames use DADAPy's
+`predict_cluster_ADP`, including its halo prediction. Full cluster labels define
+basins for counts, MSMs and passage times. ADP's density-based halo only identifies
+excursions between the same clusters for optional transition-path diagnostics.
+Angles, frustration scores and requested cluster counts never define these basins.
+Ramachandran plots are optional Ala2 visualizations colored by cluster labels.
+
+Old saved configs/caches using `bins_per_angle` and MDTraj selection syntax must be
+reanalyzed. Original trajectories and reports can be preserved with:
+
+```bash
+.venv/bin/frustration reanalyze-campaign \
+  --campaign runs/ala2_equilibrated_reference \
+  --config configs/ala2_density_peaks.yaml --output runs/ala2_density_peaks
+.venv/bin/frustration assess --campaign runs/ala2_density_peaks \
+  --output reports/ala2_density_peaks_screening
+.venv/bin/frustration validate-kinetics --campaign runs/ala2_density_peaks \
+  --output reports/ala2_density_peaks_kinetics
+```
+
+Use new output directories on repeat invocations. Reanalysis links the original
+MD inputs, writes new feature/label files and preserves the original test group
+without opening it. It does not run dynamics. Old reference state labels are
+ignored; campaign evaluators fit their shared discovery-only ADP model afresh.
+A standalone `reference` command (also used for per-run simulation plots) fits an
+exploratory single-run model; its labels are ignored by campaign evaluators.
+Saved numerical model archives support `DensityPeakModel.load` for prediction
+without refitting.
 
 ## Noninteractive commands
 
@@ -125,13 +224,13 @@ before launching another campaign.
 ```bash
 .venv/bin/frustration reference-campaign --config configs/ala2_screening.yaml \
   --discovery-seeds 1101 2202 3303 --validation-seeds 4404 5505 --test-seeds 6606
-.venv/bin/frustration assess --campaign runs/ala2_screening_20261207 \
+.venv/bin/frustration assess --campaign runs/ala2_density_peaks \
   --output reports/screening_20261207
 ```
 
 The discovery runs provide independent reference counts and a fitted Gaussian
 increment-covariance null. Validation runs screen path/reversal associations with
-coarse-grid persistence at 1, 5 and 10 ps reference lags. The predefined primary
+density-peak basin persistence at 1, 5 and 10 ps reference lags. The predefined primary
 diagnostic is path frustration at 1 ps with a 10 ps reference lag. Other
 metric/horizon combinations are exploratory. Density-conditioned shuffles are
 descriptive controls, not confidence intervals or significance tests.
@@ -140,25 +239,27 @@ The held-out test seed is simulated but not labeled, plotted or opened by
 `assess`. Outputs include physical temperature/energy/density diagnostics,
 cross-seed population comparisons, pooled lag diagnostics, null sensitivity and
 validation correlations. These do not automatically pass a scientific gate;
-coarse-grid persistence is not a validated kinetic bottleneck. Both workflows
+density-peak basin persistence is not a validated kinetic bottleneck. Both workflows
 are also available in the interactive shell menu, along with pressure preparation.
 
 ### Core kinetics and local controls
 
 ```bash
-.venv/bin/frustration validate-kinetics --campaign runs/ala2_equilibrated_reference \
+.venv/bin/frustration validate-kinetics --campaign runs/ala2_density_peaks \
   --output reports/equilibrated_reference/kinetics
 ```
 
-This independent evaluator fits periodic density cores on discovery angles only,
-checks lag times and validation Chapman–Kolmogorov discrepancies, and reports
-leave-one-discovery-run-out sensitivity. It separates fast core exchanges from a
-two-basin split of the slow discovery mode. Completed transition-path probabilities
-are estimated on discovery data, then compared with validation frustration labels.
-Unfinished passages remain right-censored; restricted passage means are not
-equilibrium MFPT estimates.
+This independent evaluator learns high-dimensional density-peak basins from
+discovery data, checks lag times and validation Chapman–Kolmogorov discrepancies,
+and reports leave-one-discovery-run-out sensitivity conditional on the fitted
+clustering. Basin entry-to-entry passages retain right censoring; restricted means
+are not equilibrium MFPT estimates. Completed inter-cluster excursions through
+ADP halo points provide an exploratory transition-path indicator. Its probability
+is estimated in the chosen clustering space from discovery neighbors, without an
+angle grid or additional slow-mode basin split. Insufficient transitions or only
+one discovered cluster leave associations undefined.
 
-Target-free feature clusters supply local covariance controls and affine Gaussian
+The same discovery density-peak clusters supply local covariance controls and affine Gaussian
 coordinate dynamics with restoring drift. The latter tests whether ordinary
 confinement can explain high scores. These remain linear sensitivity models, not
 exact constrained molecular dynamics. Model fit runs and coefficients are recorded.
@@ -168,14 +269,15 @@ discovery model. The held-out test group remains unopened.
 To increase independent replication without changing existing trajectories:
 
 ```bash
-.venv/bin/frustration augment-reference --campaign runs/ala2_equilibrated_reference \
-  --discovery-seeds 7707 7808 --validation-seeds 7909 8010 8111
+.venv/bin/frustration augment-reference --campaign runs/new_reference_campaign \
+  --discovery-seeds 8202 8303 --validation-seeds 8404 8505
 ```
 
 Augmentation requires a completed campaign, distinct new seeds and matching saved
 configuration. It preserves the held-out test group, records the exploratory sample
 size increase and prevents simultaneous augmentations with an exclusive lock.
 Assessment outputs use a new directory so earlier results remain available.
+Reanalysis views cannot be augmented; use an MD campaign with the current config schema.
 
 To restore a compatible binary checkpoint into a new run directory:
 
@@ -192,7 +294,8 @@ src/frustration_es/
   features/            periodic unwrapping, Kabsch alignment, distances
   frustration/         vectorized path/reversal metrics and seeded null models
   enhanced_sampling/   selectors, parallel adaptive controller, matched campaigns
-  kinetics/            independent reference states, MSM, committor and MFPT
+  clustering/          DADAPy adapter, held-out prediction and saved models
+  kinetics/            cluster basin states, MSM, committor and MFPT
   analysis/            labels, diagnostic statistics, thermodynamics, costs
   plotting/            headless diagnostic figures
   learning/            trajectory-level dataset splits and normalization

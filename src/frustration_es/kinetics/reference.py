@@ -1,4 +1,4 @@
-"""Evaluation-only phi/psi and lag diagnostics derived without frustration scores."""
+"""High-dimensional density-peak basin kinetics; optional Ala2 visualization."""
 
 from pathlib import Path
 
@@ -8,7 +8,6 @@ import numpy as np
 import pandas as pd
 
 from frustration_es.kinetics.msm import (
-    assign_periodic_grid,
     committor,
     estimate_msm,
     implied_timescales,
@@ -19,39 +18,34 @@ from frustration_es.provenance import write_json
 
 
 def build_reference(run: Path, config):
-    topology = md.load_topology(str(run / "topology.pdb"))
-    solute_indices = topology.select(config.features.selection)
-    # Dihedral evaluation needs hydrogens neither for phi nor psi; retain solute only.
-    with h5py.File(run / "trajectory.h5", "r") as handle:
-        xyz = handle["positions"][:, solute_indices, :]
+    from frustration_es.clustering import DensityPeakModel
+
+    with h5py.File(run / "features.h5", "r") as handle:
+        if "clustering_features" not in handle:
+            raise ValueError("old feature cache: rerun analyze with MDAnalysis selections")
+        coordinates = handle["clustering_features"][:]
         times = handle["time_ps"][:]
-    trajectory = md.Trajectory(xyz, topology.subset(solute_indices))
-    _, phi = md.compute_phi(trajectory, periodic=False)
-    _, psi = md.compute_psi(trajectory, periodic=False)
-    if phi.shape[1] != 1 or psi.shape[1] != 1:
-        raise ValueError(
-            "Ala2 reference expects exactly one phi and psi; provide a system-specific reference"
-        )
-    angles = np.column_stack((phi[:, 0], psi[:, 0]))
-    states = assign_periodic_grid(angles, config.kinetics.bins_per_angle)
+    model = DensityPeakModel(config.clustering).fit(coordinates)
+    states = model.labels_
     table = pd.DataFrame(
         {
             "frame_index": np.arange(len(times)),
             "time_ps": times,
-            "phi": angles[:, 0],
-            "psi": angles[:, 1],
             "state": states,
+            "core": model.halo_labels_,
         }
     )
+    add_visualization_angles(run, table)
     table.to_parquet(run / "reference_frames.parquet", index=False)
+    model.save(run / "density_peak_model.npz")
+    write_json(run / "density_peak_model.json", model.metadata())
     diagnostics = {
-        "warning": "Exploratory grid MSM; short trajectories do not validate kinetics.",
-        "state_definition": "fixed periodic phi/psi grid, independent of frustration",
-        "bins_per_angle": config.kinetics.bins_per_angle,
+        "warning": "Single-run exploratory ADP MSM; campaign evaluation refits discovery only.",
+        "state_definition": "high-dimensional DADAPy density-peak clusters",
         "visited_states": len(np.unique(states)),
         "lags": {},
     }
-    n_states = config.kinetics.bins_per_angle**2
+    n_states = model.n_clusters
     for lag in config.kinetics.lag_frames:
         if lag >= len(states):
             continue
@@ -86,3 +80,70 @@ def build_reference(run: Path, config):
         diagnostics["lags"][str(lag)] = result
     write_json(run / "reference_metrics.json", diagnostics)
     return table
+
+
+def add_visualization_angles(run, table):
+    """Optional Ala2 phi/psi columns are never read by clustering or kinetics."""
+    topology_path = run / "topology.pdb"
+    if not topology_path.exists():
+        return
+    topology = md.load_topology(str(topology_path))
+    solute = topology.select("not water")
+    with h5py.File(run / "trajectory.h5", "r") as handle:
+        xyz = handle["positions"][:, solute, :]
+    trajectory = md.Trajectory(xyz, topology.subset(solute))
+    _, phi = md.compute_phi(trajectory, periodic=False)
+    _, psi = md.compute_psi(trajectory, periodic=False)
+    if phi.shape[1] == 1 and psi.shape[1] == 1:
+        table["phi"], table["psi"] = phi[:, 0], psi[:, 0]
+
+
+def campaign_basins(discovery, validation, config, output):
+    """One discovery-only basin definition, with no dependence on cached state labels."""
+    import json
+
+    from frustration_es.clustering import DensityPeakModel
+
+    values, tables = {}, {}
+    for run in discovery + validation:
+        with h5py.File(run / "features.h5") as handle:
+            if "clustering_features" not in handle:
+                raise ValueError("old feature cache: use reanalyze-campaign to rebuild features")
+            if json.loads(handle.attrs["alignment_config"]) != config.alignment.model_dump():
+                raise ValueError("alignment cache differs; rebuild features")
+            if (
+                handle.attrs.get("selection") != config.features.selection
+                or handle.attrs.get("representation") != config.features.representation
+            ):
+                raise ValueError("metric feature cache differs; rebuild labels and features")
+            stored = json.loads(handle.attrs["clustering_config"])
+            if any(
+                stored[key] != getattr(config.clustering, key) for key in ("space", "selection")
+            ):
+                raise ValueError("clustering space cache differs; rebuild features")
+            values[run] = handle["clustering_features"][:]
+            times = handle["time_ps"][:]
+        tables[run] = pd.DataFrame({"frame_index": np.arange(len(times)), "time_ps": times})
+    model = DensityPeakModel(config.clustering).fit(np.concatenate([values[r] for r in discovery]))
+    output.mkdir(parents=True, exist_ok=True)
+    model.save(output / "density_peak_model.npz")
+    write_json(
+        output / "density_peak_model.json",
+        {
+            **model.metadata(),
+            "fit_runs": list(map(str, discovery)),
+            "validation_runs": list(map(str, validation)),
+        },
+    )
+    start = 0
+    for index, run in enumerate(discovery + validation):
+        if run in discovery:
+            stop = start + len(values[run])
+            states, core = model.labels_[start:stop], model.halo_labels_[start:stop]
+            start = stop
+        else:
+            states, core = model.predict_all(values[run])
+        tables[run]["state"], tables[run]["core"] = states, core
+        add_visualization_angles(run, tables[run])
+        tables[run].to_parquet(output / f"basin_frames_{index:03d}.parquet", index=False)
+    return model, tables, values

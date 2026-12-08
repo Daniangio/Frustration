@@ -4,12 +4,6 @@ import numpy as np
 from scipy.sparse.csgraph import connected_components
 
 
-def assign_periodic_grid(phi_psi, bins=12):
-    angles = (np.asarray(phi_psi) + np.pi) % (2 * np.pi)
-    indices = np.floor(angles / (2 * np.pi) * bins).astype(int)
-    return indices[:, 0] * bins + indices[:, 1]
-
-
 def transition_counts(trajectories, n_states, lag=1):
     """Count within each trajectory; never introduce transitions across boundaries."""
     if lag < 1:

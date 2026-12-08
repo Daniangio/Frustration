@@ -1,85 +1,9 @@
-"""Discovery-only periodic density cores and explicit last-visited assignments.
+"""Trajectory-local basin transition counts, paths and censored passages.
 
-Core-set discretization can reduce boundary recrossing artifacts, but this simple
-estimator still requires lag and Chapman–Kolmogorov checks before kinetic use.
-It is evaluation-only; angles and core labels never enter a frustration encoder.
+Basin definitions are supplied by high-dimensional DADAPy clustering.
 """
 
-from dataclasses import dataclass
-
 import numpy as np
-from scipy.ndimage import gaussian_filter, maximum_filter
-
-
-def angular_distance(first, second):
-    delta = (np.asarray(first) - np.asarray(second) + np.pi) % (2 * np.pi) - np.pi
-    return np.linalg.norm(delta, axis=-1)
-
-
-@dataclass
-class PeriodicCoreModel:
-    bins: int = 36
-    smoothing_bins: float = 1.0
-    min_separation_deg: float = 60
-    relative_peak_height: float = 0.05
-    radius_deg: float = 25
-    max_cores: int = 4
-
-    def fit(self, angles):
-        angles = np.asarray(angles, dtype=float)
-        if angles.ndim != 2 or angles.shape[1] != 2 or not np.isfinite(angles).all():
-            raise ValueError("finite phi/psi array with two columns required")
-        if (
-            self.bins < 4
-            or self.smoothing_bins <= 0
-            or self.max_cores < 1
-            or not 0 < self.relative_peak_height <= 1
-            or not 0 < 2 * self.radius_deg < self.min_separation_deg <= 180
-        ):
-            raise ValueError("invalid density-core resolution, separation or radius")
-        wrapped = (angles + np.pi) % (2 * np.pi) - np.pi
-        histogram, edges, _ = np.histogram2d(
-            *wrapped.T, bins=self.bins, range=[[-np.pi, np.pi], [-np.pi, np.pi]]
-        )
-        density = gaussian_filter(histogram, self.smoothing_bins, mode="wrap")
-        peaks = np.argwhere(
-            (density == maximum_filter(density, size=5, mode="wrap"))
-            & (density >= self.relative_peak_height * density.max())
-        )
-        heights = density[peaks[:, 0], peaks[:, 1]]
-        selected = []
-        for index in np.argsort(-heights, kind="stable"):
-            center = np.array([edges[peaks[index, k]] + np.pi / self.bins for k in range(2)])
-            if all(
-                angular_distance(center, previous) >= np.radians(self.min_separation_deg)
-                for previous in selected
-            ):
-                selected.append(center)
-            if len(selected) == self.max_cores:
-                break
-        if not selected:
-            raise ValueError("no occupied density cores found")
-        self.centers = np.asarray(selected)
-        self.density = density
-        return self
-
-    def assign(self, angles):
-        if not hasattr(self, "centers"):
-            raise ValueError("fit density cores on discovery trajectories first")
-        distances = angular_distance(np.asarray(angles)[:, None, :], self.centers[None, :, :])
-        nearest = np.argmin(distances, axis=1)
-        return np.where(np.min(distances, axis=1) <= np.radians(self.radius_deg), nearest, -1)
-
-    def metadata(self):
-        return {
-            "centers_degrees": np.degrees(self.centers).tolist(),
-            "radius_degrees": self.radius_deg,
-            "bins": self.bins,
-            "smoothing_bins": self.smoothing_bins,
-            "minimum_peak_separation_degrees": self.min_separation_deg,
-            "relative_peak_height": self.relative_peak_height,
-            "assignment": "-1 outside cores; separate last-visited process for MSM diagnostics",
-        }
 
 
 def last_visited_core(membership):
