@@ -1,0 +1,10 @@
+{
+  "core_to_macrostate": [
+    0,
+    1,
+    0
+  ],
+  "discovery_lag_ps": 10,
+  "eigenvalue": 0.93848770648783,
+  "method": "Midpoint split of discovery-only slowest real right eigenvector"
+}

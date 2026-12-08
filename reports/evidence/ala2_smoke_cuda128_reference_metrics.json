@@ -1,0 +1,64 @@
+{
+  "warning": "Exploratory grid MSM; short trajectories do not validate kinetics.",
+  "state_definition": "fixed periodic phi/psi grid, independent of frustration",
+  "bins_per_angle": 12,
+  "visited_states": 11,
+  "lags": {
+    "1": {
+      "active_states": [
+        24,
+        35,
+        36,
+        37,
+        48,
+        59
+      ],
+      "transition_count": 26,
+      "implied_timescales_ps": [
+        0.0583427823988996,
+        0.028853900817779343,
+        0.0005148763057079141
+      ]
+    },
+    "2": {
+      "active_states": [
+        24,
+        35,
+        36,
+        37,
+        48,
+        59
+      ],
+      "transition_count": 32,
+      "implied_timescales_ps": [
+        0.2005491852408598,
+        0.035034765295279775
+      ]
+    },
+    "5": {
+      "active_states": [
+        24,
+        35,
+        36,
+        37,
+        48,
+        59
+      ],
+      "transition_count": 59,
+      "implied_timescales_ps": [
+        0.0008960838763285494
+      ]
+    },
+    "10": {
+      "active_states": [
+        24,
+        35,
+        36,
+        48,
+        59
+      ],
+      "transition_count": 65,
+      "implied_timescales_ps": []
+    }
+  }
+}

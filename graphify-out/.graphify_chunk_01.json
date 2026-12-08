@@ -1,0 +1,1531 @@
+{
+  "nodes": [
+    {
+      "id": "doc_readme",
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "title"
+    },
+    {
+      "id": "doc_specification",
+      "label": "00_project_specification.md",
+      "file_type": "document",
+      "source_file": "00_project_specification.md",
+      "source_location": "title"
+    },
+    {
+      "id": "doc_implementation",
+      "label": "01_python_openmm_implementation.md",
+      "file_type": "document",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "title"
+    },
+    {
+      "id": "doc_experiments",
+      "label": "02_experimental_plan.md",
+      "file_type": "document",
+      "source_file": "02_experimental_plan.md",
+      "source_location": "title"
+    },
+    {
+      "id": "doc_contract",
+      "label": "03_llm_implementation_instructions.md",
+      "file_type": "document",
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "title"
+    },
+    {
+      "id": "doc_references",
+      "label": "04_references.md",
+      "file_type": "document",
+      "source_file": "04_references.md",
+      "source_location": "title"
+    },
+    {
+      "id": "frustration",
+      "label": "Target-free dynamical frustration",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "4. Operational definition"
+    },
+    {
+      "id": "history",
+      "label": "History-dependent observed frustration",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "5. The most important conceptual distinction"
+    },
+    {
+      "id": "path",
+      "label": "Path-efficiency frustration",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "4.2 Candidate A"
+    },
+    {
+      "id": "reversal",
+      "label": "Directional reversal frustration",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "4.3 Candidate B"
+    },
+    {
+      "id": "return",
+      "label": "Local return / failed escape",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "4.4 Candidate C"
+    },
+    {
+      "id": "predictive",
+      "label": "Predictive uncertainty control",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "4.5 Candidate D"
+    },
+    {
+      "id": "forces",
+      "label": "Force conflict control",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "4.6 Candidate E"
+    },
+    {
+      "id": "horizon",
+      "label": "Multi-horizon frustration",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "H2 \u2014 Timescale hypothesis"
+    },
+    {
+      "id": "surrogate",
+      "label": "State-conditioned frustration surrogate",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "5. The most important conceptual distinction"
+    },
+    {
+      "id": "adaptive",
+      "label": "Frustration-guided adaptive sampling",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "6. Method 1"
+    },
+    {
+      "id": "ala2",
+      "label": "Explicit-water alanine dipeptide",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "7. Stage 1"
+    },
+    {
+      "id": "ala10",
+      "label": "Deca-alanine scaling",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "7. Stage 2"
+    },
+    {
+      "id": "proteins",
+      "label": "Fast-folder protein scaling",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "7. Stage 3"
+    },
+    {
+      "id": "independent",
+      "label": "Independent kinetic references",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "19. Kinetic reference analysis"
+    },
+    {
+      "id": "no_leakage",
+      "label": "Evaluation / training separation",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "20. No leakage rule"
+    },
+    {
+      "id": "factory",
+      "label": "SimulationFactory",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "3.1 System preparation"
+    },
+    {
+      "id": "integrator",
+      "label": "LangevinMiddleIntegrator",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "3.2 Baseline integrator"
+    },
+    {
+      "id": "storage",
+      "label": "Trajectory storage / restart",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "3.3 Saving state"
+    },
+    {
+      "id": "config",
+      "label": "Validated YAML configuration",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "5. Configuration design"
+    },
+    {
+      "id": "features",
+      "label": "Invariant feature interface",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "6. Feature extraction"
+    },
+    {
+      "id": "alignment",
+      "label": "Kabsch solute alignment",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "6.1 Alignment"
+    },
+    {
+      "id": "distances",
+      "label": "Pairwise-distance features",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "6.3 Distance representation"
+    },
+    {
+      "id": "periodic",
+      "label": "Periodic-safe dihedral encoding",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "6.2 Dihedral representation"
+    },
+    {
+      "id": "metric",
+      "label": "FrustrationMetric protocol",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "7. Frustration API"
+    },
+    {
+      "id": "null",
+      "label": "Null-model correction",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "9. Null models"
+    },
+    {
+      "id": "gaussian",
+      "label": "Gaussian random walk null",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "9. Null models"
+    },
+    {
+      "id": "ou",
+      "label": "Correlated Ornstein-Uhlenbeck null",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "9. Null models"
+    },
+    {
+      "id": "shuffle",
+      "label": "Block-shuffled surrogate",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "9. Null models"
+    },
+    {
+      "id": "labels",
+      "label": "Frustration label table",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "10. Frustration labels"
+    },
+    {
+      "id": "splits",
+      "label": "Trajectory-level train/validation/test split",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "11. Data splitting"
+    },
+    {
+      "id": "mlp",
+      "label": "MLP frustration predictor",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "12. State-conditioned frustration model"
+    },
+    {
+      "id": "selection",
+      "label": "CandidateSelector strategy",
+      "file_type": "rationale",
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "11. Adaptive sampler API"
+    },
+    {
+      "id": "diversity",
+      "label": "Diversity / ancestry constraints",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "14.3 Diversity selection"
+    },
+    {
+      "id": "random",
+      "label": "Uniform-random adaptive control",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "15. Adaptive sampling controls"
+    },
+    {
+      "id": "novelty",
+      "label": "Novelty adaptive control",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "15. Adaptive sampling controls"
+    },
+    {
+      "id": "opes",
+      "label": "Optional OpenMM-PLUMED OPES adapter",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "16. OPES integration"
+    },
+    {
+      "id": "torchscript",
+      "label": "Frozen TorchScript model",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "16.2 Static learned CV"
+    },
+    {
+      "id": "plumed",
+      "label": "PLUMED PYTORCH module",
+      "file_type": "rationale",
+      "source_file": "04_references.md",
+      "source_location": "PLUMED and neural-network CVs"
+    },
+    {
+      "id": "pmf",
+      "label": "Reweighted PMF correctness",
+      "file_type": "rationale",
+      "source_file": "02_experimental_plan.md",
+      "source_location": "10. Experiment 5"
+    },
+    {
+      "id": "budgets",
+      "label": "Matched-cost campaign benchmarking",
+      "file_type": "rationale",
+      "source_file": "02_experimental_plan.md",
+      "source_location": "6. Experiment 3"
+    },
+    {
+      "id": "bootstrap",
+      "label": "Independent-campaign bootstrap",
+      "file_type": "rationale",
+      "source_file": "02_experimental_plan.md",
+      "source_location": "17. Statistical protocol"
+    },
+    {
+      "id": "plotting",
+      "label": "Diagnostic / publication plots",
+      "file_type": "rationale",
+      "source_file": "02_experimental_plan.md",
+      "source_location": "19. Figures to generate"
+    },
+    {
+      "id": "provenance",
+      "label": "Run provenance manifests",
+      "file_type": "rationale",
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "23. Reproducibility"
+    },
+    {
+      "id": "tests",
+      "label": "Synthetic and physical acceptance tests",
+      "file_type": "rationale",
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "17. Testing contract"
+    },
+    {
+      "id": "gate",
+      "label": "Scientific go/no-go milestones",
+      "file_type": "rationale",
+      "source_file": "00_project_specification.md",
+      "source_location": "11. Go/no-go milestones"
+    },
+    {
+      "id": "first",
+      "label": "First Ala2 implementation milestone",
+      "file_type": "rationale",
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "21. Required first deliverable"
+    },
+    {
+      "id": "competitors",
+      "label": "Slow-mode / information / committor comparators",
+      "file_type": "rationale",
+      "source_file": "04_references.md",
+      "source_location": "Reading order for an LLM or collaborator"
+    }
+  ],
+  "edges": [
+    {
+      "source": "doc_readme",
+      "target": "doc_specification",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "Documents",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_readme",
+      "target": "doc_implementation",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "Documents",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_readme",
+      "target": "doc_experiments",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "Documents",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_readme",
+      "target": "doc_contract",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "Documents",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_readme",
+      "target": "doc_references",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "Documents",
+      "weight": 1.0
+    },
+    {
+      "source": "frustration",
+      "target": "history",
+      "relation": "has_history_dependence",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "5",
+      "weight": 1.0
+    },
+    {
+      "source": "frustration",
+      "target": "path",
+      "relation": "includes_candidate",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "4.2",
+      "weight": 1.0
+    },
+    {
+      "source": "frustration",
+      "target": "reversal",
+      "relation": "includes_candidate",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "4.3",
+      "weight": 1.0
+    },
+    {
+      "source": "frustration",
+      "target": "return",
+      "relation": "includes_candidate",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "4.4",
+      "weight": 1.0
+    },
+    {
+      "source": "frustration",
+      "target": "predictive",
+      "relation": "compares_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "4.5",
+      "weight": 1.0
+    },
+    {
+      "source": "frustration",
+      "target": "forces",
+      "relation": "includes_exploratory_control",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "4.6",
+      "weight": 1.0
+    },
+    {
+      "source": "frustration",
+      "target": "horizon",
+      "relation": "depends_on",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "H2",
+      "weight": 1.0
+    },
+    {
+      "source": "history",
+      "target": "surrogate",
+      "relation": "provides_training_labels_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "5",
+      "weight": 1.0
+    },
+    {
+      "source": "surrogate",
+      "target": "opes",
+      "relation": "provides_instantaneous_cv_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "H5",
+      "weight": 1.0
+    },
+    {
+      "source": "frustration",
+      "target": "adaptive",
+      "relation": "guides",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "6",
+      "weight": 1.0
+    },
+    {
+      "source": "ala2",
+      "target": "ala10",
+      "relation": "precedes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "7",
+      "weight": 1.0
+    },
+    {
+      "source": "ala10",
+      "target": "proteins",
+      "relation": "precedes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "7",
+      "weight": 1.0
+    },
+    {
+      "source": "factory",
+      "target": "integrator",
+      "relation": "constructs",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "3.2",
+      "weight": 1.0
+    },
+    {
+      "source": "factory",
+      "target": "config",
+      "relation": "configured_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "factory",
+      "target": "storage",
+      "relation": "saves_state_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "3.3",
+      "weight": 1.0
+    },
+    {
+      "source": "features",
+      "target": "alignment",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "6.1",
+      "weight": 1.0
+    },
+    {
+      "source": "features",
+      "target": "distances",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "6.3",
+      "weight": 1.0
+    },
+    {
+      "source": "features",
+      "target": "periodic",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "6.2",
+      "weight": 1.0
+    },
+    {
+      "source": "features",
+      "target": "metric",
+      "relation": "provides_inputs_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "7",
+      "weight": 1.0
+    },
+    {
+      "source": "metric",
+      "target": "path",
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "7",
+      "weight": 1.0
+    },
+    {
+      "source": "metric",
+      "target": "reversal",
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "7",
+      "weight": 1.0
+    },
+    {
+      "source": "metric",
+      "target": "return",
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "7",
+      "weight": 1.0
+    },
+    {
+      "source": "metric",
+      "target": "predictive",
+      "relation": "implemented_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "7",
+      "weight": 1.0
+    },
+    {
+      "source": "metric",
+      "target": "null",
+      "relation": "requires_calibration_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "9",
+      "weight": 1.0
+    },
+    {
+      "source": "null",
+      "target": "gaussian",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "9",
+      "weight": 1.0
+    },
+    {
+      "source": "null",
+      "target": "ou",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "9",
+      "weight": 1.0
+    },
+    {
+      "source": "null",
+      "target": "shuffle",
+      "relation": "includes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "9",
+      "weight": 1.0
+    },
+    {
+      "source": "metric",
+      "target": "labels",
+      "relation": "produces",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "10",
+      "weight": 1.0
+    },
+    {
+      "source": "labels",
+      "target": "surrogate",
+      "relation": "supervises",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "12",
+      "weight": 1.0
+    },
+    {
+      "source": "surrogate",
+      "target": "splits",
+      "relation": "requires",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "11",
+      "weight": 1.0
+    },
+    {
+      "source": "surrogate",
+      "target": "mlp",
+      "relation": "initially_implemented_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "12",
+      "weight": 1.0
+    },
+    {
+      "source": "surrogate",
+      "target": "no_leakage",
+      "relation": "constrained_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "20",
+      "weight": 1.0
+    },
+    {
+      "source": "independent",
+      "target": "no_leakage",
+      "relation": "isolated_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "10",
+      "weight": 1.0
+    },
+    {
+      "source": "independent",
+      "target": "frustration",
+      "relation": "validates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "19",
+      "weight": 1.0
+    },
+    {
+      "source": "adaptive",
+      "target": "selection",
+      "relation": "uses",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "12",
+      "weight": 1.0
+    },
+    {
+      "source": "selection",
+      "target": "random",
+      "relation": "has_control",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "15",
+      "weight": 1.0
+    },
+    {
+      "source": "selection",
+      "target": "novelty",
+      "relation": "has_control",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "15",
+      "weight": 1.0
+    },
+    {
+      "source": "selection",
+      "target": "predictive",
+      "relation": "has_control",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "11",
+      "weight": 1.0
+    },
+    {
+      "source": "selection",
+      "target": "diversity",
+      "relation": "enforces",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "14.3",
+      "weight": 1.0
+    },
+    {
+      "source": "adaptive",
+      "target": "storage",
+      "relation": "restarts_from",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "14.1",
+      "weight": 1.0
+    },
+    {
+      "source": "adaptive",
+      "target": "budgets",
+      "relation": "evaluated_under",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_experimental_plan.md",
+      "source_location": "6",
+      "weight": 1.0
+    },
+    {
+      "source": "budgets",
+      "target": "bootstrap",
+      "relation": "requires_uncertainty_estimates_from",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_experimental_plan.md",
+      "source_location": "17",
+      "weight": 1.0
+    },
+    {
+      "source": "opes",
+      "target": "torchscript",
+      "relation": "loads",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "16.2",
+      "weight": 1.0
+    },
+    {
+      "source": "torchscript",
+      "target": "plumed",
+      "relation": "loaded_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_references.md",
+      "source_location": "PLUMED and neural-network CVs",
+      "weight": 1.0
+    },
+    {
+      "source": "opes",
+      "target": "pmf",
+      "relation": "validated_against",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_experimental_plan.md",
+      "source_location": "10",
+      "weight": 1.0
+    },
+    {
+      "source": "opes",
+      "target": "gate",
+      "relation": "gated_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_experimental_plan.md",
+      "source_location": "20",
+      "weight": 1.0
+    },
+    {
+      "source": "proteins",
+      "target": "gate",
+      "relation": "gated_by",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_experimental_plan.md",
+      "source_location": "20",
+      "weight": 1.0
+    },
+    {
+      "source": "first",
+      "target": "ala2",
+      "relation": "requires",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "21",
+      "weight": 1.0
+    },
+    {
+      "source": "first",
+      "target": "path",
+      "relation": "requires",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "21",
+      "weight": 1.0
+    },
+    {
+      "source": "first",
+      "target": "reversal",
+      "relation": "requires",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "21",
+      "weight": 1.0
+    },
+    {
+      "source": "first",
+      "target": "null",
+      "relation": "requires",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "21",
+      "weight": 1.0
+    },
+    {
+      "source": "first",
+      "target": "independent",
+      "relation": "requires",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "21",
+      "weight": 1.0
+    },
+    {
+      "source": "first",
+      "target": "plotting",
+      "relation": "requires",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "21",
+      "weight": 1.0
+    },
+    {
+      "source": "first",
+      "target": "tests",
+      "relation": "requires",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "21",
+      "weight": 1.0
+    },
+    {
+      "source": "first",
+      "target": "opes",
+      "relation": "explicitly_defers",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "21",
+      "weight": 1.0
+    },
+    {
+      "source": "tests",
+      "target": "factory",
+      "relation": "validates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "17 Test G",
+      "weight": 1.0
+    },
+    {
+      "source": "tests",
+      "target": "torchscript",
+      "relation": "validates",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "17 Test F",
+      "weight": 1.0
+    },
+    {
+      "source": "provenance",
+      "target": "config",
+      "relation": "records",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "23",
+      "weight": 1.0
+    },
+    {
+      "source": "budgets",
+      "target": "provenance",
+      "relation": "reports_cost_via",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "23",
+      "weight": 1.0
+    },
+    {
+      "source": "plotting",
+      "target": "frustration",
+      "relation": "visualizes",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_experimental_plan.md",
+      "source_location": "19",
+      "weight": 1.0
+    },
+    {
+      "source": "frustration",
+      "target": "competitors",
+      "relation": "must_distinguish_from",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "Current scientific positioning",
+      "weight": 1.0
+    },
+    {
+      "source": "splits",
+      "target": "bootstrap",
+      "relation": "shares_independence_principle_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "02_experimental_plan.md",
+      "source_location": "17. Statistical protocol",
+      "weight": 1.0
+    },
+    {
+      "source": "diversity",
+      "target": "no_leakage",
+      "relation": "jointly_protects_valid_adaptive_evaluation",
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "12 / 20",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "frustration",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "history",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "path",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "reversal",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "return",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "predictive",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "forces",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "horizon",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "surrogate",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "adaptive",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "ala2",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "ala10",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "proteins",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_specification",
+      "target": "gate",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "00_project_specification.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "independent",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "no_leakage",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "factory",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "integrator",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "storage",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "config",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "features",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "alignment",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "distances",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "periodic",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "metric",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "null",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "gaussian",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "ou",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "shuffle",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "labels",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "splits",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "mlp",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "diversity",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "random",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "novelty",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "opes",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "torchscript",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_implementation",
+      "target": "provenance",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "01_python_openmm_implementation.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_experiments",
+      "target": "pmf",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_experimental_plan.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_experiments",
+      "target": "budgets",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_experimental_plan.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_experiments",
+      "target": "bootstrap",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_experimental_plan.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_experiments",
+      "target": "plotting",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "02_experimental_plan.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_contract",
+      "target": "selection",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_contract",
+      "target": "tests",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_contract",
+      "target": "first",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "03_llm_implementation_instructions.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_references",
+      "target": "plumed",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_references.md",
+      "source_location": "document",
+      "weight": 1.0
+    },
+    {
+      "source": "doc_references",
+      "target": "competitors",
+      "relation": "specifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "04_references.md",
+      "source_location": "document",
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "token_usage_status": "unavailable; zero fields are schema placeholders, not measured usage"
+}

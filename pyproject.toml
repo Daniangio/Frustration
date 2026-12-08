@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "frustration-es"
+version = "0.1.0"
+description = "Reproducible experiments in frustration-guided molecular sampling"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "numpy>=2.0", "scipy>=1.14", "pandas>=2.2", "pyarrow>=18",
+  "h5py>=3.12", "mdtraj>=1.10", "openmm>=8.2,<9",
+  "pydantic>=2.10", "pyyaml>=6", "matplotlib>=3.9", "scikit-learn>=1.5", "threadpoolctl>=3.5",
+]
+
+[project.optional-dependencies]
+# CUDA 12.8 toolkit supports the host's 570 driver; latest cu12 wheels target 12.9.
+cuda12 = [
+  "openmm[cuda12]>=8.2,<9", "nvidia-cuda-nvcc-cu12>=12.8,<12.9",
+  "nvidia-cuda-nvrtc-cu12>=12.8,<12.9", "nvidia-cuda-runtime-cu12>=12.8,<12.9",
+  "nvidia-cuda-cupti-cu12>=12.8,<12.9", "nvidia-cufft-cu12>=11.3,<11.4",
+]
+cuda13 = ["openmm[cuda13]>=8.2,<9"]
+learning = ["torch>=2.5"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[project.scripts]
+frustration = "frustration_es.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/frustration_es"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: short physical OpenMM simulation"]
+
+[tool.uv]
+conflicts = [[{extra = "cuda12"}, {extra = "cuda13"}]]

@@ -1,0 +1,114 @@
+[
+  {
+    "lag_ps": 1,
+    "active_cores": [
+      0,
+      1,
+      2
+    ],
+    "implied_timescales_ps": [
+      217.86720584188447,
+      4.13750194466151
+    ],
+    "discovery_ck_weighted_row_l1": 0.01706627652260592,
+    "validation_ck_weighted_row_l1": 0.052349667435411924,
+    "leave_one_discovery_run_out_slowest_ps": [
+      249.17981001951478,
+      249.42929606470383,
+      171.5369276981295
+    ]
+  },
+  {
+    "lag_ps": 5,
+    "active_cores": [
+      0,
+      1,
+      2
+    ],
+    "implied_timescales_ps": [
+      215.27426493101177,
+      6.513769939413833
+    ],
+    "discovery_ck_weighted_row_l1": 0.014536940689085186,
+    "validation_ck_weighted_row_l1": 0.0733943489154358,
+    "leave_one_discovery_run_out_slowest_ps": [
+      244.57048370371567,
+      249.0102139039907,
+      169.79571811486113
+    ]
+  },
+  {
+    "lag_ps": 10,
+    "active_cores": [
+      0,
+      1,
+      2
+    ],
+    "implied_timescales_ps": [
+      212.01880265928915,
+      6.882591448442786
+    ],
+    "discovery_ck_weighted_row_l1": 0.03506400010912638,
+    "validation_ck_weighted_row_l1": 0.12095114442867656,
+    "leave_one_discovery_run_out_slowest_ps": [
+      238.64677971941947,
+      247.56055434899883,
+      167.75871064718717
+    ]
+  },
+  {
+    "lag_ps": 20,
+    "active_cores": [
+      0,
+      1,
+      2
+    ],
+    "implied_timescales_ps": [
+      204.20506685221767,
+      9.58389677825476
+    ],
+    "discovery_ck_weighted_row_l1": 0.02887414125823526,
+    "validation_ck_weighted_row_l1": 0.16136187273311992,
+    "leave_one_discovery_run_out_slowest_ps": [
+      228.60980830390113,
+      242.59007469854447,
+      162.49796671559307
+    ]
+  },
+  {
+    "lag_ps": 50,
+    "active_cores": [
+      0,
+      1,
+      2
+    ],
+    "implied_timescales_ps": [
+      224.59052688390705
+    ],
+    "discovery_ck_weighted_row_l1": 0.05885207832710861,
+    "validation_ck_weighted_row_l1": 0.295021948287174,
+    "leave_one_discovery_run_out_slowest_ps": [
+      197.3861168079465,
+      343.235846959817,
+      182.44611572637632
+    ]
+  },
+  {
+    "lag_ps": 100,
+    "active_cores": [
+      0,
+      1,
+      2
+    ],
+    "implied_timescales_ps": [
+      203.8904442013937
+    ],
+    "discovery_ck_weighted_row_l1": 0.14026948136630984,
+    "validation_ck_weighted_row_l1": 0.4710233067005796,
+    "leave_one_discovery_run_out_slowest_ps": [
+      149.38018002724502,
+      423.9389414679289,
+      160.91632402567336
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7101",
+    "role": "discovery",
+    "core_changes": 61,
+    "fraction_outside_cores": 0.32526747325267474,
+    "visited_cores": 3,
+    "counts": [
+      3723,
+      2562,
+      463
+    ]
+  },
+  {
+    "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7202",
+    "role": "discovery",
+    "core_changes": 41,
+    "fraction_outside_cores": 0.3243675632436756,
+    "visited_cores": 3,
+    "counts": [
+      3707,
+      2589,
+      461
+    ]
+  },
+  {
+    "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7303",
+    "role": "discovery",
+    "core_changes": 80,
+    "fraction_outside_cores": 0.2790720927907209,
+    "visited_cores": 3,
+    "counts": [
+      5279,
+      505,
+      1426
+    ]
+  },
+  {
+    "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7707",
+    "role": "discovery",
+    "core_changes": 50,
+    "fraction_outside_cores": 0.35136486351364865,
+    "visited_cores": 3,
+    "counts": [
+      3596,
+      2051,
+      840
+    ]
+  },
+  {
+    "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7808",
+    "role": "discovery",
+    "core_changes": 62,
+    "fraction_outside_cores": 0.3010698930106989,
+    "visited_cores": 3,
+    "counts": [
+      4674,
+      1716,
+      600
+    ]
+  },
+  {
+    "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7404",
+    "role": "validation",
+    "core_changes": 82,
+    "fraction_outside_cores": 0.2776722327767223,
+    "visited_cores": 2,
+    "counts": [
+      6098,
+      0,
+      1126
+    ]
+  },
+  {
+    "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7505",
+    "role": "validation",
+    "core_changes": 76,
+    "fraction_outside_cores": 0.3277672232776722,
+    "visited_cores": 3,
+    "counts": [
+      4384,
+      773,
+      1566
+    ]
+  },
+  {
+    "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7909",
+    "role": "validation",
+    "core_changes": 69,
+    "fraction_outside_cores": 0.28447155284471554,
+    "visited_cores": 3,
+    "counts": [
+      6333,
+      317,
+      506
+    ]
+  },
+  {
+    "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8010",
+    "role": "validation",
+    "core_changes": 82,
+    "fraction_outside_cores": 0.3017698230176982,
+    "visited_cores": 3,
+    "counts": [
+      5570,
+      235,
+      1178
+    ]
+  },
+  {
+    "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8111",
+    "role": "validation",
+    "core_changes": 34,
+    "fraction_outside_cores": 0.32586741325867413,
+    "visited_cores": 3,
+    "counts": [
+      4808,
+      1248,
+      686
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+system:
+  topology: ../data/prepared/ala2_water.pdb
+simulation:
+  platform: CUDA
+  precision: mixed
+  device_index: '1'
+  pressure_bar: 1.0
+  temperature_K: 300
+  seed: 778899
+  production_steps: 250000
+  equilibration_steps: 50000
+  minimize_max_iterations: 500
+output:
+  directory: ../runs/ala2_density_equilibration_20261207
+  trajectory_stride_steps: 500
+  checkpoint_stride_steps: 25000
+frustration:
+  # Unused during pressure preparation; consistent with 1 ps saved intervals.
+  horizons_ps: [2, 5, 10]

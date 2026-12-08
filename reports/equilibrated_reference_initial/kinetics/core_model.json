@@ -1,0 +1,27 @@
+{
+  "centers_degrees": [
+    [
+      -65.0,
+      154.99999999999997
+    ],
+    [
+      -75.0,
+      -15.000000000000002
+    ],
+    [
+      -145.0,
+      154.99999999999997
+    ]
+  ],
+  "radius_degrees": 25,
+  "bins": 36,
+  "smoothing_bins": 1.0,
+  "minimum_peak_separation_degrees": 60,
+  "relative_peak_height": 0.05,
+  "assignment": "-1 outside cores; separate last-visited process for MSM diagnostics",
+  "fit_runs": [
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7101",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7202",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7303"
+  ]
+}

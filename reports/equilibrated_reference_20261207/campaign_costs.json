@@ -1,0 +1,138 @@
+{
+  "total_production_ps": 11000.0,
+  "total_lifecycle_wall_seconds": 1056.8738555535674,
+  "runs": [
+    {
+      "production_steps": 500000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 1000.0,
+      "wall_seconds": 96.04493228159845,
+      "device_hours": 0.02667914785599957,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "role": "discovery",
+      "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7101"
+    },
+    {
+      "production_steps": 500000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 1000.0,
+      "wall_seconds": 95.68947334680706,
+      "device_hours": 0.026580409263001963,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "role": "discovery",
+      "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7202"
+    },
+    {
+      "production_steps": 500000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 1000.0,
+      "wall_seconds": 95.83765689563006,
+      "device_hours": 0.02662157135989724,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "role": "discovery",
+      "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7303"
+    },
+    {
+      "production_steps": 500000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 1000.0,
+      "wall_seconds": 96.4995039794594,
+      "device_hours": 0.026805417772072057,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "role": "discovery",
+      "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7707"
+    },
+    {
+      "production_steps": 500000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 1000.0,
+      "wall_seconds": 96.14414248149842,
+      "device_hours": 0.026706706244860674,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "role": "discovery",
+      "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7808"
+    },
+    {
+      "production_steps": 500000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 1000.0,
+      "wall_seconds": 95.28039690013975,
+      "device_hours": 0.026466776916705487,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "role": "validation",
+      "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7404"
+    },
+    {
+      "production_steps": 500000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 1000.0,
+      "wall_seconds": 95.53402315918356,
+      "device_hours": 0.026537228655328766,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "role": "validation",
+      "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7505"
+    },
+    {
+      "production_steps": 500000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 1000.0,
+      "wall_seconds": 97.07517659943551,
+      "device_hours": 0.02696532683317653,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "role": "validation",
+      "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7909"
+    },
+    {
+      "production_steps": 500000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 1000.0,
+      "wall_seconds": 96.86716734804213,
+      "device_hours": 0.026907546485567257,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "role": "validation",
+      "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8010"
+    },
+    {
+      "production_steps": 500000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 1000.0,
+      "wall_seconds": 96.12219633162022,
+      "device_hours": 0.026700610092116727,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "role": "validation",
+      "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8111"
+    },
+    {
+      "production_steps": 500000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 1000.0,
+      "wall_seconds": 95.77918623015285,
+      "device_hours": 0.02660532950837579,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "role": "test",
+      "run": "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/test_seed_7606"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "communities": {
+    "0": [
+      "ala10",
+      "ala2",
+      "doc_specification",
+      "forces",
+      "frustration",
+      "gate",
+      "horizon",
+      "metric",
+      "path",
+      "predictive",
+      "proteins",
+      "return",
+      "reversal"
+    ],
+    "1": [
+      "competitors",
+      "doc_contract",
+      "doc_experiments",
+      "doc_readme",
+      "doc_references",
+      "first",
+      "opes",
+      "plotting",
+      "plumed",
+      "pmf",
+      "tests",
+      "torchscript"
+    ],
+    "2": [
+      "adaptive",
+      "bootstrap",
+      "budgets",
+      "config",
+      "factory",
+      "integrator",
+      "provenance",
+      "splits",
+      "storage"
+    ],
+    "3": [
+      "alignment",
+      "distances",
+      "doc_implementation",
+      "features",
+      "periodic"
+    ],
+    "4": [
+      "gaussian",
+      "null",
+      "ou",
+      "shuffle"
+    ],
+    "5": [
+      "history",
+      "labels",
+      "mlp",
+      "surrogate"
+    ],
+    "6": [
+      "diversity",
+      "independent",
+      "no_leakage"
+    ],
+    "7": [
+      "novelty",
+      "random",
+      "selection"
+    ]
+  },
+  "cohesion": {
+    "0": 0.3076923076923077,
+    "1": 0.24242424242424243,
+    "2": 0.25,
+    "3": 0.7,
+    "4": 0.5,
+    "5": 0.5,
+    "6": 0.6666666666666666,
+    "7": 0.6666666666666666
+  },
+  "gods": [
+    {
+      "id": "frustration",
+      "label": "Target-free dynamical frustration",
+      "degree": 12
+    },
+    {
+      "id": "first",
+      "label": "First Ala2 implementation milestone",
+      "degree": 9
+    },
+    {
+      "id": "metric",
+      "label": "FrustrationMetric protocol",
+      "degree": 8
+    },
+    {
+      "id": "surrogate",
+      "label": "State-conditioned frustration surrogate",
+      "degree": 7
+    },
+    {
+      "id": "null",
+      "label": "Null-model correction",
+      "degree": 6
+    },
+    {
+      "id": "selection",
+      "label": "CandidateSelector strategy",
+      "degree": 6
+    },
+    {
+      "id": "opes",
+      "label": "Optional OpenMM-PLUMED OPES adapter",
+      "degree": 6
+    },
+    {
+      "id": "adaptive",
+      "label": "Frustration-guided adaptive sampling",
+      "degree": 5
+    },
+    {
+      "id": "factory",
+      "label": "SimulationFactory",
+      "degree": 5
+    },
+    {
+      "id": "features",
+      "label": "Invariant feature interface",
+      "degree": 5
+    }
+  ],
+  "surprises": [
+    {
+      "source": "Target-free dynamical frustration",
+      "target": "Slow-mode / information / committor comparators",
+      "source_files": [
+        "00_project_specification.md",
+        "04_references.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "must_distinguish_from",
+      "why": "connects across different repos/directories; bridges separate communities; peripheral node `Slow-mode / information / committor comparators` unexpectedly reaches hub `Target-free dynamical frustration`"
+    },
+    {
+      "source": "Independent kinetic references",
+      "target": "Target-free dynamical frustration",
+      "source_files": [
+        "01_python_openmm_implementation.md",
+        "00_project_specification.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "validates",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "Diagnostic / publication plots",
+      "target": "Target-free dynamical frustration",
+      "source_files": [
+        "02_experimental_plan.md",
+        "00_project_specification.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "visualizes",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "First Ala2 implementation milestone",
+      "target": "Path-efficiency frustration",
+      "source_files": [
+        "03_llm_implementation_instructions.md",
+        "00_project_specification.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "requires",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "First Ala2 implementation milestone",
+      "target": "Directional reversal frustration",
+      "source_files": [
+        "03_llm_implementation_instructions.md",
+        "00_project_specification.md"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "requires",
+      "why": "connects across different repos/directories; bridges separate communities"
+    }
+  ],
+  "labels": {
+    "0": "Frustration hypotheses and metrics",
+    "1": "Milestones and optional OPES",
+    "2": "Reproducible simulation campaigns",
+    "3": "Invariant molecular representations",
+    "4": "Null-model calibration",
+    "5": "State-conditioned surrogate learning",
+    "6": "Independent scientific validation",
+    "7": "Adaptive selection controls"
+  },
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `Target-free dynamical frustration` connect `Frustration hypotheses and metrics` to `Milestones and optional OPES`, `Reproducible simulation campaigns`, `State-conditioned surrogate learning`, `Independent scientific validation`?",
+      "why": "High betweenness centrality (0.098) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Optional OpenMM-PLUMED OPES adapter` connect `Milestones and optional OPES` to `Frustration hypotheses and metrics`, `Invariant molecular representations`, `State-conditioned surrogate learning`?",
+      "why": "High betweenness centrality (0.075) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `First Ala2 implementation milestone` connect `Milestones and optional OPES` to `Frustration hypotheses and metrics`, `Null-model calibration`, `Independent scientific validation`?",
+      "why": "High betweenness centrality (0.072) - this node is a cross-community bridge."
+    }
+  ]
+}

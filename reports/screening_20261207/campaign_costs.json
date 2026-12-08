@@ -1,0 +1,72 @@
+{
+  "total_production_ps": 3000.0,
+  "total_lifecycle_wall_seconds": 303.1851119790226,
+  "runs": [
+    {
+      "production_steps": 250000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 500.0,
+      "wall_seconds": 50.79494247864932,
+      "device_hours": 0.014109706244069256,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "run": "discovery_seed_1101"
+    },
+    {
+      "production_steps": 250000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 500.0,
+      "wall_seconds": 50.318249236792326,
+      "device_hours": 0.013977291454664535,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "run": "discovery_seed_2202"
+    },
+    {
+      "production_steps": 250000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 500.0,
+      "wall_seconds": 50.353563042357564,
+      "device_hours": 0.013987100845099323,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "run": "discovery_seed_3303"
+    },
+    {
+      "production_steps": 250000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 500.0,
+      "wall_seconds": 50.434805571101606,
+      "device_hours": 0.01400966821419489,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "run": "validation_seed_4404"
+    },
+    {
+      "production_steps": 250000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 500.0,
+      "wall_seconds": 50.398957626894116,
+      "device_hours": 0.013999710451915032,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "run": "validation_seed_5505"
+    },
+    {
+      "production_steps": 250000,
+      "equilibration_steps": 50000,
+      "production_time_ps": 500.0,
+      "wall_seconds": 50.88459402322769,
+      "device_hours": 0.014134609450896582,
+      "device_kind": "GPU",
+      "force_evaluations": null,
+      "force_evaluations_note": "Not instrumented; integration steps are reported separately.",
+      "run": "test_seed_6606"
+    }
+  ]
+}

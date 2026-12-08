@@ -1,0 +1,62 @@
+{
+  "clusters": 8,
+  "seed": 719,
+  "increment_counts": [
+    6341,
+    8477,
+    5273,
+    1708,
+    12098,
+    5639,
+    2348,
+    8116
+  ],
+  "lag_one_correlations": [
+    -0.2580146879740527,
+    -0.24508769875513872,
+    -0.2741402492966318,
+    -0.2347578194645858,
+    -0.3416582984702287,
+    -0.21013777792990382,
+    -0.18951366412989235,
+    -0.24577091218509167
+  ],
+  "covariance_ranks": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+  ],
+  "global_fallback": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "support_radii_nm": [
+    0.09787655355567615,
+    0.11190324099213654,
+    0.155943845563278,
+    0.18106961928479906,
+    0.08364593782591341,
+    0.1444240165665987,
+    0.21754585140050894,
+    0.13204788337255247
+  ],
+  "limitation": "Cluster-local linear Gaussian diffusion; molecular confinement is absent.",
+  "fit_runs": [
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7101",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7202",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7303",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7707",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7808"
+  ]
+}

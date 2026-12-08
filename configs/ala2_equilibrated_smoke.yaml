@@ -1,0 +1,13 @@
+# 100 ps engineering check of the exported pressure-equilibrated starting box.
+system:
+  topology: ../data/prepared/ala2_water_equilibrated.pdb
+simulation:
+  platform: CUDA
+  device_index: '1'
+  seed: 991122
+  production_steps: 50000
+  equilibration_steps: 5000
+output:
+  directory: ../runs/ala2_equilibrated_smoke_20261207
+  trajectory_stride_steps: 50
+  checkpoint_stride_steps: 25000

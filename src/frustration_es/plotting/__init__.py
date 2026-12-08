@@ -1,0 +1,1 @@
+"""Headless, exportable Matplotlib diagnostics."""

@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "groups": {
+    "discovery": [
+      "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_1101",
+      "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_2202",
+      "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_3303"
+    ],
+    "validation": [
+      "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/validation_seed_4404",
+      "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/validation_seed_5505"
+    ],
+    "test": [
+      "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/test_seed_6606"
+    ]
+  },
+  "completed": [
+    "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_1101",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_2202",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_3303",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/validation_seed_4404",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/validation_seed_5505",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/test_seed_6606"
+  ],
+  "test_policy": "Raw simulation only. Excluded from exploratory screening.",
+  "total_production_ps": 3000.0
+}

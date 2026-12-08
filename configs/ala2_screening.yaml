@@ -1,0 +1,25 @@
+# Exploratory screen, not a converged kinetic reference. GPU 1 was idle at launch.
+system:
+  topology: ../data/prepared/ala2_water.pdb
+simulation:
+  platform: CUDA
+  precision: mixed
+  device_index: '1'
+  temperature_K: 300
+  timestep_fs: 2
+  friction_per_ps: 1
+  seed: 1101
+  production_steps: 250000
+  equilibration_steps: 50000
+  minimize_max_iterations: 500
+output:
+  directory: ../runs/ala2_screening_20261207
+  trajectory_stride_steps: 50
+  checkpoint_stride_steps: 25000
+frustration:
+  horizons_ps: [0.2, 0.5, 1, 2, 5, 10]
+  null_samples: 512
+  null_seed: 947
+kinetics:
+  bins_per_angle: 12
+  lag_frames: [1, 10, 50, 100, 200]

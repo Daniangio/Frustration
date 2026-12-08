@@ -1,0 +1,6 @@
+run,role,visited_grid_cells,js_to_discovery_population,js_between_halves
+/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_1101,discovery,48,0.07537059125915076,0.0699476773495826
+/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_2202,discovery,24,0.06178894036784605,0.01204315008791488
+/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_3303,discovery,29,0.06752874701404582,0.026291827261830707
+/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/validation_seed_4404,validation,47,0.12069177260882735,0.457354908236575
+/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/validation_seed_5505,validation,35,0.05907246937585463,0.025765009558464766

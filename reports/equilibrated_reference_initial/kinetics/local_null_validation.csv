@@ -1,0 +1,9 @@
+run,metric,horizon_ps,anchors,reference_coverage,outside_training_support_fraction,raw_rho_transition_path,local_z_rho_transition_path,local_z_rho_density,local_z_rho_path_length,mean_local_z_score
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7404,path,1.0,100,1.0,0.01,0.11144959187449881,0.14388201279035825,0.0695109510951095,0.15513951395139514,1.5890088306624242
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7404,path,2.0,100,1.0,0.01,-0.05881906614328882,-0.050203525429181085,0.22035403540354034,0.23121512151215118,1.978821269708937
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7404,reversal,1.0,100,1.0,0.01,-0.16913274739049533,-0.11649601449738756,-0.05652565256525652,0.057461746174617453,0.08777785164076578
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7404,reversal,2.0,100,1.0,0.01,-0.23618251021022998,-0.1581336565076431,0.028310831083108307,0.19677167716771676,0.03512362984563589
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7505,path,1.0,100,0.98,0.04,-0.21409119499403534,-0.14868321734082646,0.18937893789378937,0.06630663066306629,1.5787695234643195
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7505,path,2.0,100,0.98,0.04,-0.27377339542365886,-0.23615607073627515,0.27127512751275124,0.07273927392739274,1.9442778532297411
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7505,reversal,1.0,100,0.98,0.04,-0.14398911168905829,-0.08271426827044198,0.14577857785778575,-0.036051605160516045,-0.018711719946264308
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7505,reversal,2.0,100,0.98,0.04,-0.31399569082988105,-0.22200927430773215,0.09909390939093908,-0.18119411941194116,-0.17938403635203845

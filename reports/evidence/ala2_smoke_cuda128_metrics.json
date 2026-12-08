@@ -1,0 +1,10 @@
+{
+  "production_steps": 1000,
+  "equilibration_steps": 100,
+  "production_time_ps": 2.0,
+  "wall_seconds": 9.59202159754932,
+  "device_hours": 0.0026644504437637,
+  "device_kind": "GPU",
+  "force_evaluations": null,
+  "force_evaluations_note": "Not instrumented; integration steps are reported separately."
+}

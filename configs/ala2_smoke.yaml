@@ -1,0 +1,16 @@
+# Engineering check only: 2 ps cannot establish scientific validity.
+system:
+  topology: ../data/prepared/ala2_water.pdb
+simulation:
+  platform: CPU
+  cpu_threads: 2
+  production_steps: 1000
+  equilibration_steps: 100
+  minimize_max_iterations: 300
+output:
+  directory: ../runs/ala2_smoke
+  trajectory_stride_steps: 10
+  checkpoint_stride_steps: 500
+frustration:
+  horizons_ps: [0.2, 0.5, 1]
+  null_samples: 128

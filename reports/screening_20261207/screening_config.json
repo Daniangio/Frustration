@@ -1,0 +1,15 @@
+{
+  "primary_metric": "path",
+  "primary_horizon_ps": 1.0,
+  "primary_reference_lag_ps": 10.0,
+  "reference_lags_ps": [
+    1.0,
+    5.0,
+    10.0
+  ],
+  "min_reference_anchors": 20,
+  "min_reference_exits": 5,
+  "conditional_shuffles": 500,
+  "density_bins": 5,
+  "seed": 719
+}

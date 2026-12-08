@@ -1,0 +1,78 @@
+{
+  "diagnostics": [
+    {
+      "metric": "path",
+      "horizon_ps": 0.2,
+      "frames": 91,
+      "undefined_frames": 0,
+      "spearman_path_length": 0.10635451505016723,
+      "spearman_local_density": 0.6321087148537435,
+      "mean_z_score": -0.3911277997686197
+    },
+    {
+      "metric": "path",
+      "horizon_ps": 0.5,
+      "frames": 76,
+      "undefined_frames": 0,
+      "spearman_path_length": 0.6757347915242652,
+      "spearman_local_density": 0.6598356739250149,
+      "mean_z_score": 1.2406775517355522
+    },
+    {
+      "metric": "path",
+      "horizon_ps": 1.0,
+      "frames": 51,
+      "undefined_frames": 0,
+      "spearman_path_length": 0.2567420814479638,
+      "spearman_local_density": 0.5685129899291247,
+      "mean_z_score": 0.3846312274784479
+    },
+    {
+      "metric": "reversal",
+      "horizon_ps": 0.2,
+      "frames": 91,
+      "undefined_frames": 0,
+      "spearman_path_length": 0.2788979136805224,
+      "spearman_local_density": 0.5185205832722752,
+      "mean_z_score": -1.0829628425878757
+    },
+    {
+      "metric": "reversal",
+      "horizon_ps": 0.5,
+      "frames": 76,
+      "undefined_frames": 0,
+      "spearman_path_length": 0.6438824333561175,
+      "spearman_local_density": 0.21907938826579015,
+      "mean_z_score": -1.579915422405362
+    },
+    {
+      "metric": "reversal",
+      "horizon_ps": 1.0,
+      "frames": 51,
+      "undefined_frames": 0,
+      "spearman_path_length": 0.9029864253393665,
+      "spearman_local_density": -0.3944248364421117,
+      "mean_z_score": -2.283975631874569
+    }
+  ],
+  "wall_seconds": 0.24850045796483755,
+  "null": {
+    "kind": "isotropic_AR1_displacement",
+    "correlation": 0,
+    "seed": 947,
+    "samples": 128,
+    "limitation": "Global isotropic control; not local diffusion calibrated."
+  },
+  "density_note": "Within-trajectory kNN diagnostic only; never a held-out training feature.",
+  "software_versions": {
+    "python": "3.12.12",
+    "hostname": "garofalo.usilu.net",
+    "frustration-es": "0.1.0",
+    "openmm": "8.6.1",
+    "numpy": "2.5.5",
+    "mdtraj": "1.11.2",
+    "h5py": "3.16.0",
+    "torch": null,
+    "git_commit": null
+  }
+}

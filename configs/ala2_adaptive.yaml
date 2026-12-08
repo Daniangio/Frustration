@@ -1,0 +1,20 @@
+# Run only after reference analysis supports the scientific hypothesis.
+system:
+  topology: ../data/prepared/ala2_water.pdb
+simulation:
+  platform: CPU
+  cpu_threads: 1
+  production_steps: 25000
+  equilibration_steps: 0
+output:
+  directory: ../runs/ala2_adaptive
+  trajectory_stride_steps: 50
+  checkpoint_stride_steps: 5000
+adaptive:
+  strategy: frustration_diversity
+  rounds: 2
+  n_select: 2
+  children_per_parent: 2
+  workers: 2
+  min_distance: 0
+  max_per_trajectory: 1

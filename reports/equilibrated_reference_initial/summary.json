@@ -1,0 +1,26 @@
+{
+  "status": "exploratory_only",
+  "discovery_runs": [
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7101",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7202",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7303"
+  ],
+  "validation_runs": [
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7404",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7505"
+  ],
+  "excluded_test_runs": [
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/test_seed_7606"
+  ],
+  "primary": {
+    "metric": "path",
+    "horizon_ps": 1.0,
+    "reference_lag_ps": 10.0
+  },
+  "total_analyzed_production_ps": 4999.999999939319,
+  "limitations": [
+    "Coarse grid persistence is not a bottleneck or metastable MFPT.",
+    "Shuffle percentiles are descriptive, not confidence intervals.",
+    "Validation seeds: 2; no scientific gate passes automatically."
+  ]
+}

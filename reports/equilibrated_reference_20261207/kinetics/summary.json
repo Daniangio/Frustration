@@ -1,0 +1,28 @@
+{
+  "discovery_runs": [
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7101",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7202",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7303",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7707",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7808"
+  ],
+  "validation_runs": [
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7404",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7505",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7909",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8010",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8111"
+  ],
+  "excluded_test_runs": [
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/test_seed_7606"
+  ],
+  "n_cores": 3,
+  "status": "diagnostic_only_no_automatic_scientific_gate",
+  "limitations": [
+    "Density cores and lag diagnostics need independent robustness checks.",
+    "Core changes are not statistically independent transitions.",
+    "Entry-conditioned restricted passages are not equilibrium MFPTs.",
+    "Local Gaussian nulls do not preserve molecular confinement.",
+    "Only a few independent trajectories; no precise confidence claim."
+  ]
+}

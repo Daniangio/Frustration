@@ -1,0 +1,84 @@
+{
+  "clusters": 8,
+  "seed": 719,
+  "increment_counts": [
+    6341,
+    8477,
+    5273,
+    1708,
+    12098,
+    5639,
+    2348,
+    8116
+  ],
+  "lag_one_correlations": [
+    -0.2580146879740527,
+    -0.24508769875513872,
+    -0.2741402492966318,
+    -0.2347578194645858,
+    -0.3416582984702287,
+    -0.21013777792990382,
+    -0.18951366412989235,
+    -0.24577091218509167
+  ],
+  "covariance_ranks": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+  ],
+  "global_fallback": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "support_radii_nm": [
+    0.09787655355567615,
+    0.11190324099213654,
+    0.155943845563278,
+    0.18106961928479906,
+    0.08364593782591341,
+    0.1444240165665987,
+    0.21754585140050894,
+    0.13204788337255247
+  ],
+  "limitation": "Local linear drift/noise; exact molecular constraints and nonlinear boundaries absent.",
+  "kind": "local_affine_coordinate_AR1",
+  "unstabilized_spectral_radii": [
+    0.7997299322433271,
+    0.9002430184902853,
+    0.8760341103122884,
+    1.0304544245508986,
+    0.74512431526808,
+    0.7614841332854642,
+    0.9649208361372933,
+    0.8800368567060228
+  ],
+  "spectral_stabilization_applied": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+  ],
+  "initialization": "bootstrap discovery cluster coordinates",
+  "fit_runs": [
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7101",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7202",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7303",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7707",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7808"
+  ]
+}

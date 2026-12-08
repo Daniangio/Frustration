@@ -1,0 +1,65 @@
+adaptive:
+  children_per_parent: 1
+  frustration_weight: 1.0
+  max_per_trajectory: 1
+  min_distance: 0.0
+  n_select: 2
+  novelty_weight: 1.0
+  rounds: 2
+  strategy: random
+  workers: 1
+features:
+  representation: aligned_cartesian
+  selection: not water and element != H
+frustration:
+  chunk_frames: 4096
+  epsilon: 1.0e-12
+  horizons_ps:
+  - 0.2
+  - 0.5
+  - 1.0
+  - 2.0
+  - 5.0
+  - 10.0
+  metrics:
+  - path
+  - reversal
+  null_correlation: 0.0
+  null_samples: 512
+  null_seed: 947
+kinetics:
+  basin_a: []
+  basin_b: []
+  bins_per_angle: 12
+  lag_frames:
+  - 10
+  - 50
+  - 100
+  - 200
+  - 500
+output:
+  checkpoint_stride_steps: 50000
+  directory: /home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference
+  trajectory_stride_steps: 50
+simulation:
+  cpu_threads: 1
+  device_index: '1'
+  equilibration_steps: 50000
+  friction_per_ps: 1.0
+  minimize_max_iterations: 500
+  platform: CUDA
+  precision: mixed
+  pressure_bar: null
+  production_steps: 500000
+  seed: 12345
+  temperature_K: 300.0
+  timestep_fs: 2.0
+system:
+  coordinates: null
+  cutoff_nm: 0.9
+  forcefield:
+  - amber14/protein.ff14SB.xml
+  - amber14/tip3pfb.xml
+  name: ala2_water
+  periodic: true
+  topology: /home/angiod@usi.ch/Frustration/data/prepared/ala2_water_equilibrated.pdb

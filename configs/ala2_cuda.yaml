@@ -1,0 +1,12 @@
+system:
+  topology: ../data/prepared/ala2_water.pdb
+simulation:
+  platform: CUDA
+  precision: mixed
+  device_index: '0'
+  production_steps: 50000
+  equilibration_steps: 5000
+output:
+  directory: ../runs/ala2_cuda
+  trajectory_stride_steps: 50
+  checkpoint_stride_steps: 5000

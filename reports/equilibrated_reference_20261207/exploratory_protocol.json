@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-12-07T17:55:04.310466+00:00",
+  "status": "exploratory protocol; not a formal preregistration",
+  "discovery_seeds": [
+    7101,
+    7202,
+    7303,
+    7707,
+    7808
+  ],
+  "previously_inspected_validation_seeds": [
+    7404,
+    7505
+  ],
+  "additional_validation_not_yet_assessed": [
+    7909,
+    8010,
+    8111
+  ],
+  "excluded_held_out_test_seed": 7606,
+  "primary_metric": "path",
+  "primary_horizon_ps": 1,
+  "secondary_horizon_ps": 2,
+  "evaluation": "Discovery-only slow-basin transition-path probability in periodic phi/psi cells; evaluation coordinates only",
+  "null_controls": [
+    "global increment covariance",
+    "cluster-local increment covariance and correlation",
+    "cluster-local affine AR1 coordinates with restoring drift"
+  ],
+  "slow_partition": "Midpoint split of slowest real discovery core-MSM eigenvector at 10 ps lag",
+  "uncertainty": "Whole-validation-trajectory bootstrap conditional on fixed discovery model; also report individual seeds",
+  "limitations": [
+    "Exploratory method design used initial discovery and two validation trajectories.",
+    "Five validation replicas are still a small sample.",
+    "No automatic scientific gate; do not inspect held-out data to choose the protocol."
+  ],
+  "implementation_sha256": {
+    "src/frustration_es/analysis/kinetic_validation.py": "9e06f47fc283db7e8fc81ae231b379beed90cc96be082e0b38209b3d0270608e",
+    "src/frustration_es/frustration/local_dynamics.py": "fe739b9a4f389738cc77f2289fb3d4c60b2efddf9ec63147a7faaa3c49bdbaee",
+    "src/frustration_es/kinetics/cores.py": "268fb2c018dd5e867d3a10a9721c838813627b3f8ea2e6812d134571695e2e2e"
+  }
+}

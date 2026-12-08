@@ -1,0 +1,71 @@
+{
+  "status": "complete",
+  "groups": {
+    "discovery": [
+      "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7101",
+      "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7202",
+      "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7303",
+      "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7707",
+      "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7808"
+    ],
+    "validation": [
+      "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7404",
+      "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7505",
+      "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7909",
+      "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8010",
+      "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8111"
+    ],
+    "test": [
+      "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/test_seed_7606"
+    ]
+  },
+  "completed": [
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7101",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7202",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7303",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7404",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7505",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/test_seed_7606",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7707",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7808",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7909",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8010",
+    "/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8111"
+  ],
+  "test_policy": "Raw simulation only. Excluded from exploratory screening.",
+  "total_production_ps": 11000.0,
+  "extensions": [
+    {
+      "added_seed_groups": {
+        "discovery": [
+          7707,
+          7808
+        ],
+        "validation": [
+          7909,
+          8010,
+          8111
+        ]
+      }
+    }
+  ],
+  "seed_groups": {
+    "discovery": [
+      7101,
+      7202,
+      7303,
+      7707,
+      7808
+    ],
+    "validation": [
+      7404,
+      7505,
+      7909,
+      8010,
+      8111
+    ],
+    "test": [
+      7606
+    ]
+  }
+}

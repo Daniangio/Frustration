@@ -1,0 +1,20 @@
+{
+  "lags_ps": [
+    1,
+    5,
+    10,
+    20,
+    50,
+    100
+  ],
+  "passage_cutoff_ps": 200,
+  "local_null_clusters": 8,
+  "local_null_samples": 256,
+  "screened_horizons_ps": [
+    1,
+    2
+  ],
+  "evaluation_spacing_ps": 10,
+  "minimum_grid_visits": 20,
+  "seed": 719
+}

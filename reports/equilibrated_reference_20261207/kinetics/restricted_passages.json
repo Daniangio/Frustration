@@ -1,0 +1,50 @@
+[
+  {
+    "source": 0,
+    "target": 1,
+    "observed_passages": 8,
+    "right_censored_passages": 2,
+    "cutoff_ps": 200,
+    "restricted_mean_passage_ps": 149.96999999987707
+  },
+  {
+    "source": 0,
+    "target": 2,
+    "observed_passages": 142,
+    "right_censored_passages": 3,
+    "cutoff_ps": 200,
+    "restricted_mean_passage_ps": 25.01022590052673
+  },
+  {
+    "source": 1,
+    "target": 0,
+    "observed_passages": 6,
+    "right_censored_passages": 3,
+    "cutoff_ps": 200,
+    "restricted_mean_passage_ps": 167.6624999992845
+  },
+  {
+    "source": 1,
+    "target": 2,
+    "observed_passages": 6,
+    "right_censored_passages": 3,
+    "cutoff_ps": 200,
+    "restricted_mean_passage_ps": 165.86507936434114
+  },
+  {
+    "source": 2,
+    "target": 0,
+    "observed_passages": 141,
+    "right_censored_passages": 2,
+    "cutoff_ps": 200,
+    "restricted_mean_passage_ps": 7.947552447523115
+  },
+  {
+    "source": 2,
+    "target": 1,
+    "observed_passages": 8,
+    "right_censored_passages": 2,
+    "cutoff_ps": 200,
+    "restricted_mean_passage_ps": 152.72999999984052
+  }
+]

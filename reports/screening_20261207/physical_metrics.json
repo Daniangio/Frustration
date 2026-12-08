@@ -1,0 +1,92 @@
+{
+  "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_1101": {
+    "frames": 5001,
+    "thermal_dof": 2589,
+    "duration_ps": 499.9999999996873,
+    "velocity_temperature_mean_K": 299.1463081310124,
+    "velocity_temperature_std_K": 8.49461894408924,
+    "potential_energy_mean_kJ_mol": -20763.80380549277,
+    "potential_energy_block_means_kJ_mol": [
+      -20717.100112478554,
+      -20794.92213287109,
+      -20773.661252228216,
+      -20764.243393644785,
+      -20769.138839934247
+    ],
+    "mass_density_mean_g_ml": 0.9326908300156431,
+    "volume_mean_nm3": 13.823999999999998,
+    "temperature_note": "Velocity-based sanity estimate, not a thermostat-distribution validation."
+  },
+  "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_2202": {
+    "frames": 5001,
+    "thermal_dof": 2589,
+    "duration_ps": 499.9999999996873,
+    "velocity_temperature_mean_K": 301.00455740820814,
+    "velocity_temperature_std_K": 8.27973337368097,
+    "potential_energy_mean_kJ_mol": -20745.037450819196,
+    "potential_energy_block_means_kJ_mol": [
+      -20717.786976970277,
+      -20743.295079859756,
+      -20744.176077258304,
+      -20732.410889131217,
+      -20787.545481350262
+    ],
+    "mass_density_mean_g_ml": 0.9326908300156431,
+    "volume_mean_nm3": 13.823999999999998,
+    "temperature_note": "Velocity-based sanity estimate, not a thermostat-distribution validation."
+  },
+  "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/discovery_seed_3303": {
+    "frames": 5001,
+    "thermal_dof": 2589,
+    "duration_ps": 499.9999999996873,
+    "velocity_temperature_mean_K": 300.00619377584735,
+    "velocity_temperature_std_K": 8.10601870828256,
+    "potential_energy_mean_kJ_mol": -20743.160050034337,
+    "potential_energy_block_means_kJ_mol": [
+      -20689.740372060696,
+      -20776.11565011166,
+      -20747.583288873695,
+      -20733.985254302883,
+      -20768.429104500734
+    ],
+    "mass_density_mean_g_ml": 0.9326908300156431,
+    "volume_mean_nm3": 13.823999999999998,
+    "temperature_note": "Velocity-based sanity estimate, not a thermostat-distribution validation."
+  },
+  "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/validation_seed_4404": {
+    "frames": 5001,
+    "thermal_dof": 2589,
+    "duration_ps": 499.9999999996873,
+    "velocity_temperature_mean_K": 300.54855703036407,
+    "velocity_temperature_std_K": 8.248052736597137,
+    "potential_energy_mean_kJ_mol": -20740.016226974487,
+    "potential_energy_block_means_kJ_mol": [
+      -20711.722670706145,
+      -20743.548506622188,
+      -20745.486201581207,
+      -20737.922063496517,
+      -20761.429986022653
+    ],
+    "mass_density_mean_g_ml": 0.9326908300156431,
+    "volume_mean_nm3": 13.823999999999998,
+    "temperature_note": "Velocity-based sanity estimate, not a thermostat-distribution validation."
+  },
+  "/home/angiod@usi.ch/Frustration/runs/ala2_screening_20261207/validation_seed_5505": {
+    "frames": 5001,
+    "thermal_dof": 2589,
+    "duration_ps": 499.9999999996873,
+    "velocity_temperature_mean_K": 299.7100313366338,
+    "velocity_temperature_std_K": 8.377773531882145,
+    "potential_energy_mean_kJ_mol": -20770.167797187787,
+    "potential_energy_block_means_kJ_mol": [
+      -20737.87556254293,
+      -20793.077353455068,
+      -20784.172064765302,
+      -20787.981414750742,
+      -20747.76488265953
+    ],
+    "mass_density_mean_g_ml": 0.9326908300156431,
+    "volume_mean_nm3": 13.823999999999998,
+    "temperature_note": "Velocity-based sanity estimate, not a thermostat-distribution validation."
+  }
+}

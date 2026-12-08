@@ -1,0 +1,11 @@
+run,role,visited_grid_cells,js_to_discovery_population,js_between_halves
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7101,discovery,51,0.00870428290434291,0.4531641928598869
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7202,discovery,51,0.010252950835621201,0.01663358475282351
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7303,discovery,46,0.05460756190271108,0.06688520229751296
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7707,discovery,53,0.009914261763999213,0.10150479840963166
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/discovery_seed_7808,discovery,51,0.006322748708260661,0.25551587263751324
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7404,validation,32,0.12375709389156295,0.016401120624640227
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7505,validation,53,0.031866243699243305,0.064409667073124
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_7909,validation,49,0.06481589387565134,0.062196244628886864
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8010,validation,50,0.0698064537767618,0.04775790690208433
+/home/angiod@usi.ch/Frustration/runs/ala2_equilibrated_reference/validation_seed_8111,validation,50,0.016342713508802103,0.19981434730657835

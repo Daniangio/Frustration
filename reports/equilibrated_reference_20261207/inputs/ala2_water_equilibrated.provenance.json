@@ -1,0 +1,30 @@
+{
+  "source_run": "/home/angiod@usi.ch/Frustration/runs/ala2_density_equilibration_20261207",
+  "source_trajectory_sha256": "291384f54616af56539b3bc7a5c46cf095a6176ea0a9b5af6cb635a9a388b608",
+  "source_frame": 291,
+  "source_time_ps": 391.00000000113886,
+  "snapshot_policy": "mean_volume",
+  "final_half_mean_volume_nm3": 12.930100054537595,
+  "selected_volume_nm3": 12.930072701904864,
+  "prepared_sha256": "5ae4751973f1a21b2c7d9f7faf94d6678c2c920724fdc7ba429ff830bcb443ee",
+  "physical_metrics": {
+    "frames": 501,
+    "thermal_dof": 2589,
+    "duration_ps": 499.9999999996873,
+    "velocity_temperature_mean_K": 300.75809634373513,
+    "velocity_temperature_std_K": 8.594722272581246,
+    "potential_energy_mean_kJ_mol": -20951.75363154426,
+    "potential_energy_block_means_kJ_mol": [
+      -20979.890906995755,
+      -20925.650833428554,
+      -20931.3322800153,
+      -20938.058373273023,
+      -20983.554391254154
+    ],
+    "mass_density_mean_g_ml": 0.9977052514848664,
+    "volume_mean_nm3": 12.924739536798665,
+    "temperature_note": "Velocity-based sanity estimate, not a thermostat-distribution validation."
+  },
+  "purpose": "Common pressure-equilibrated starting box for independent NVT replicas.",
+  "limitation": "Inspect density history before calling preparation converged. PDB coordinates are rounded."
+}

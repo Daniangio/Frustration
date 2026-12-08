@@ -1,0 +1,18 @@
+{
+  "frames": 501,
+  "thermal_dof": 2589,
+  "duration_ps": 499.9999999996873,
+  "velocity_temperature_mean_K": 300.75809634373513,
+  "velocity_temperature_std_K": 8.594722272581246,
+  "potential_energy_mean_kJ_mol": -20951.75363154426,
+  "potential_energy_block_means_kJ_mol": [
+    -20979.890906995755,
+    -20925.650833428554,
+    -20931.3322800153,
+    -20938.058373273023,
+    -20983.554391254154
+  ],
+  "mass_density_mean_g_ml": 0.9977052514848664,
+  "volume_mean_nm3": 12.924739536798665,
+  "temperature_note": "Velocity-based sanity estimate, not a thermostat-distribution validation."
+}

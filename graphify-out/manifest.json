@@ -1,0 +1,32 @@
+{
+  "/home/angiod@usi.ch/Frustration/00_project_specification.md": {
+    "mtime": 1796662287.1889844,
+    "ast_hash": "d0e8b2e1a50363585f9768a0db496b1d",
+    "semantic_hash": "d0e8b2e1a50363585f9768a0db496b1d"
+  },
+  "/home/angiod@usi.ch/Frustration/01_python_openmm_implementation.md": {
+    "mtime": 1796662287.4629817,
+    "ast_hash": "7603b015eccf5cfbf3d12e483188b09d",
+    "semantic_hash": "7603b015eccf5cfbf3d12e483188b09d"
+  },
+  "/home/angiod@usi.ch/Frustration/02_experimental_plan.md": {
+    "mtime": 1796662287.7689788,
+    "ast_hash": "f5dac6ee1942001af56906ba62d96ab6",
+    "semantic_hash": "f5dac6ee1942001af56906ba62d96ab6"
+  },
+  "/home/angiod@usi.ch/Frustration/03_llm_implementation_instructions.md": {
+    "mtime": 1796662288.068976,
+    "ast_hash": "69c9a161fb0088f7a558bd84b248910e",
+    "semantic_hash": "69c9a161fb0088f7a558bd84b248910e"
+  },
+  "/home/angiod@usi.ch/Frustration/04_references.md": {
+    "mtime": 1796662288.392973,
+    "ast_hash": "bf47c0e8d2c4e6a1f2de36e82e2fcb48",
+    "semantic_hash": "bf47c0e8d2c4e6a1f2de36e82e2fcb48"
+  },
+  "/home/angiod@usi.ch/Frustration/README.md": {
+    "mtime": 1796662288.6719701,
+    "ast_hash": "dfde217b5e9dd2950228ff5445e6fdcd",
+    "semantic_hash": "dfde217b5e9dd2950228ff5445e6fdcd"
+  }
+}

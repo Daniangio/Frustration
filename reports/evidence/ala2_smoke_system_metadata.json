@@ -1,0 +1,13 @@
+{
+  "topology_sha256": "0ab41aaa91909c7587a88f14fb31e2f3287686e5a063d721adefeb07d3903b36",
+  "forcefield": [
+    "amber14/protein.ff14SB.xml",
+    "amber14/tip3pfb.xml"
+  ],
+  "platform": "CPU",
+  "properties": {
+    "Threads": "2",
+    "DeterministicForces": "false"
+  },
+  "periodic": true
+}
