@@ -19,6 +19,13 @@ Current kinetic basins are DADAPy clusters in the user-selected molecular space.
 The [density-peak reanalysis report](reports/milestone_1_density_peaks.md) records
 the updated implementation and results.
 
+The next branch now implements **target-free direction proposals → paired velocity
+micro-probes → independent ADP-basin shooting**, with a strict pre-transition split.
+See [the directional workflow](docs/directional.md) and
+[experiment results](reports/milestone_2_directional.md). The previous metrics and
+reference experiments remain available; directional adaptive sampling, ML and OPES
+await their scientific gates.
+
 ## Quick start
 
 Requires Bash, [uv](https://docs.astral.sh/uv/getting-started/installation/) and a
@@ -375,11 +382,12 @@ Actual explicit-water CPU/CUDA smoke runs and plot inspection are documented in
 
 ## Research documents
 
-- [Scientific specification](00_project_specification.md)
-- [Python/OpenMM implementation plan](01_python_openmm_implementation.md)
-- [Experimental protocol and go/no-go criteria](02_experimental_plan.md)
-- [Implementation contract](03_llm_implementation_instructions.md)
-- [References](04_references.md)
+- [Current research roadmap](todo/README.md)
+- [Python/OpenMM implementation plan](todo/01_python_openmm_implementation.md)
+- [Experimental protocol and go/no-go criteria](todo/02_experimental_plan.md)
+- [Implementation contract](todo/03_llm_implementation_instructions.md)
+- [References](todo/04_references.md)
+- [Directional escape and active probing](todo/05_directional_escape_and_active_probing.md)
 - [Input provenance and license](data/inputs/SOURCES.md)
 
 `graphify-out/graph.html`, `graph.json` and `GRAPH_REPORT.md` map the original six

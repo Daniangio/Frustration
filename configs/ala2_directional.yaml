@@ -1,0 +1,62 @@
+# Explicit solute-only example; library defaults use all heavy atoms, including solvent.
+system:
+  topology: ../data/prepared/ala2_water_equilibrated.pdb
+simulation:
+  platform: CUDA
+  precision: mixed
+  device_index: '1'
+  temperature_K: 300
+  timestep_fs: 2
+  friction_per_ps: 1
+  production_steps: 500000
+  equilibration_steps: 50000
+output:
+  directory: ../runs/ala2_directional
+  trajectory_stride_steps: 50
+  checkpoint_stride_steps: 50000
+kinetics:
+  lag_frames:
+  - 10
+  - 50
+  - 100
+  - 200
+  - 500
+alignment:
+  mode: selection
+  selection: resname ACE ALA NME and not element H
+clustering:
+  space: selection
+  selection: resname ACE ALA NME and not element H
+  z: 3
+  max_fit_frames: 5000
+  max_neighbors: 100
+  seed: 719
+
+directional:
+  enabled: true
+  generators: [recent_persistence, local_covariance, local_drift, local_diffusion, random]
+  history_ps: [0.5]
+  n_directions: 1
+  random_directions: 4
+  neighbors: 128
+  max_fit_frames: 10000
+  shrinkage: 0.1
+  evaluation_horizon_ps: 5
+  anchor_spacing_ps: 5
+  seed: 1931
+  probe:
+    enabled: false
+    horizon_ps: 1
+    kinetic_energies_kj_mol: [0.01, 0.05, 0.10, 0.25]
+    n_replicates: 1
+    max_configurations: 20
+    sample_interval_ps: 0.1
+  oracle:
+    enabled: false
+    n_shots: 32
+    directions_per_configuration: 2
+    kinetic_energy_kj_mol: 0.05
+    max_time_ps: 5
+    max_configurations: 4
+    basin_a: [0]
+    basin_b: [2]

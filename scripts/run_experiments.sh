@@ -28,7 +28,10 @@ while true; do
         '10) Validate core kinetics and local null controls' \
         '11) Add independent discovery/validation replicas' \
         '12) Configure alignment, clustering space and ADP Z' \
-        '13) Reanalyze a campaign with new settings (reuse saved MD)' '0) Exit'
+        '13) Reanalyze a campaign with new settings (reuse saved MD)' \
+        '14) Analyze passive escape directions (CPU, existing trajectories)' \
+        '15) Run paired directional micro-probes (MD)' \
+        '16) Run independent directional oracle shooting (MD)' '0) Exit'
     read -r -p 'Choice: ' choice || exit 0
     case "$choice" in
         1) "$CLI" prepare --config configs/ala2_reference.yaml ;;
@@ -90,6 +93,25 @@ while true; do
             read -r -p 'Analysis config (use option 12 to create one): ' config
             read -r -p 'New reanalysis campaign directory: ' output
             "$CLI" reanalyze-campaign --campaign "$campaign" --config "$config" --output "$output" ;;
+        14) read -r -p 'Campaign [runs/ala2_density_peaks]: ' campaign
+            read -r -p 'Frozen reference [reports/ala2_density_peaks_kinetics]: ' reference
+            read -r -p 'Directional config [configs/ala2_directional.yaml]: ' config
+            read -r -p 'New directional report directory: ' output
+            read -r -p 'Strict pre-transition blind split? [y/N]: ' blind
+            extra=()
+            if [[ "$blind" == y || "$blind" == Y ]]; then extra+=(--blind); fi
+            "$CLI" directional --campaign "${campaign:-runs/ala2_density_peaks}" \
+                --reference "${reference:-reports/ala2_density_peaks_kinetics}" \
+                --config "${config:-configs/ala2_directional.yaml}" --output "$output" "${extra[@]}" ;;
+        15|16) read -r -p 'Frozen directions [reports/directional_passive]: ' directions
+            read -r -p 'Frozen reference [reports/ala2_density_peaks_kinetics]: ' reference
+            read -r -p 'Config with probes/oracle explicitly enabled [configs/ala2_directional_pilot.yaml]: ' config
+            read -r -p 'New MD output directory: ' output
+            command=probe-directions
+            if [[ "$choice" == 16 ]]; then command=oracle-directions; fi
+            "$CLI" "$command" --directions "${directions:-reports/directional_passive}" \
+                --reference "${reference:-reports/ala2_density_peaks_kinetics}" \
+                --config "${config:-configs/ala2_directional_pilot.yaml}" --output "$output" ;;
         0) exit 0 ;;
         *) printf '%s\n' 'Choose a listed number.' ;;
     esac

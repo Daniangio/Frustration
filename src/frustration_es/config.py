@@ -89,6 +89,66 @@ class AdaptiveConfig(StrictConfig):
     novelty_weight: float = Field(default=1, ge=0)
 
 
+class DirectionalProbeConfig(StrictConfig):
+    enabled: bool = False
+    energy_mode: Literal["symmetric_impulse", "matched_total_energy"] = "symmetric_impulse"
+    horizon_ps: float = Field(default=5, gt=0)
+    kinetic_energies_kj_mol: list[float] = [0.01, 0.05, 0.10, 0.25]
+    n_replicates: int = Field(default=4, ge=1)
+    max_configurations: int = Field(default=20, ge=1)
+    sample_interval_ps: float = Field(default=0.1, gt=0)
+
+
+class DirectionalOracleConfig(StrictConfig):
+    enabled: bool = False
+    energy_mode: Literal["symmetric_impulse", "matched_total_energy"] = "symmetric_impulse"
+    kinetic_energy_kj_mol: float = Field(default=0.05, gt=0)
+    n_shots: int = Field(default=32, ge=1)
+    directions_per_configuration: int = Field(default=8, ge=2)
+    max_time_ps: float = Field(default=500, gt=0)
+    max_configurations: int = Field(default=4, ge=1)
+    basin_a: list[int] = [0]
+    basin_b: list[int] = [2]
+
+
+class DirectionalConfig(StrictConfig):
+    enabled: bool = False
+    generators: list[
+        Literal[
+            "recent_persistence", "local_covariance", "local_drift", "local_diffusion", "random"
+        ]
+    ] = ["recent_persistence", "local_covariance", "local_drift", "local_diffusion", "random"]
+    history_ps: list[float] = [0.1, 0.5, 1, 2]
+    n_directions: int = Field(default=2, ge=1)
+    random_directions: int = Field(default=8, ge=1)
+    neighbors: int = Field(default=128, ge=20)
+    max_fit_frames: int = Field(default=10000, ge=100)
+    shrinkage: float = Field(default=0.1, gt=0, le=1)
+    evaluation_horizon_ps: float = Field(default=5, gt=0)
+    anchor_spacing_ps: float = Field(default=5, gt=0)
+    cosine_threshold: float = Field(default=0.9, gt=0, le=1)
+    bootstrap_trajectories: int = Field(default=1000, ge=100)
+    seed: int = Field(default=1931, ge=1)
+    probe: DirectionalProbeConfig = DirectionalProbeConfig()
+    oracle: DirectionalOracleConfig = DirectionalOracleConfig()
+
+    @model_validator(mode="after")
+    def validate_directional(self):
+        if not self.history_ps or any(h <= 0 for h in self.history_ps) or not self.generators:
+            raise ValueError("positive histories and at least one generator required")
+        if not self.probe.kinetic_energies_kj_mol or any(
+            e <= 0 for e in self.probe.kinetic_energies_kj_mol
+        ):
+            raise ValueError("positive probe energies required")
+        if (
+            not self.oracle.basin_a
+            or not self.oracle.basin_b
+            or set(self.oracle.basin_a) & set(self.oracle.basin_b)
+        ):
+            raise ValueError("oracle basins must be nonempty and disjoint")
+        return self
+
+
 class ExperimentConfig(StrictConfig):
     system: SystemConfig
     simulation: SimulationConfig = SimulationConfig()
@@ -99,6 +159,7 @@ class ExperimentConfig(StrictConfig):
     frustration: FrustrationConfig = FrustrationConfig()
     kinetics: KineticsConfig = KineticsConfig()
     adaptive: AdaptiveConfig = AdaptiveConfig()
+    directional: DirectionalConfig = DirectionalConfig()
 
     @model_validator(mode="after")
     def validate_science(self):

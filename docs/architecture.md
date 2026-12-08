@@ -2,7 +2,7 @@
 
 The package lives under `src/frustration_es`. Configurations, scripts, tests,
 reports and generated experiment artifacts have separate directories. The original
-numbered research specifications remain at the repository root.
+research specifications are in `todo/`; the directional roadmap supersedes older downstream ML/adaptive stages.
 
 | Module | Responsibility | Extension point |
 | --- | --- | --- |
@@ -143,3 +143,21 @@ attach before Context creation. PLUMED stays outside core dependencies. A Python
 `plumed` package alone does not provision the binary OpenMM plugin or compatible
 LibTorch. Validate conventional CV OPES first, then a frozen learned model with
 matching features and normalization. Do not hot-swap models in ongoing dynamics.
+
+
+## Directional branch
+
+`directional` keeps signed proposals separate from scalar path/reversal metrics.
+Its strategy protocol exposes recent-history, local covariance, restoring drift,
+diffusion and random directions. Discovery-only local estimation and explicit
+history truncation prevent target/future inputs. Numerical candidate archives are
+frozen before `analysis.directional_validation` reads independent ADP labels.
+
+`simulation.probing.ProbeRunner` restores complete stochastic checkpoints for
+paired constrained velocity interventions. `directional.probes` measures target-free
+responses; `directional.oracle` separately evaluates first hits under a fixed ADP
+reference. Blind cutoffs live in the evaluation layer. Route clustering retains
+multiple candidate axes without asserting multiple reactive mechanisms.
+
+See [directional workflow and conventions](directional.md) for energy normalization,
+censoring, source-trajectory resampling, default-disabled probes and later gates.

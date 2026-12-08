@@ -72,6 +72,23 @@ def main(argv=None):
     )
     kinetics.add_argument("--campaign", type=Path, required=True)
     kinetics.add_argument("--output", type=Path, required=True)
+    for name in ("directional", "probe-directions", "oracle-directions"):
+        command = commands.add_parser(
+            name,
+            help={
+                "directional": "Generate frozen target-free directions and evaluate passive proxies",
+                "probe-directions": "Run paired OpenMM directional micro-probes",
+                "oracle-directions": "Independent censored first-hit shooting evaluation",
+            }[name],
+        )
+        command.add_argument("--config", type=Path, required=True)
+        command.add_argument("--output", type=Path, required=True)
+        command.add_argument("--reference", type=Path, required=True)
+        if name == "directional":
+            command.add_argument("--campaign", type=Path, required=True)
+            command.add_argument("--blind", action="store_true")
+        else:
+            command.add_argument("--directions", type=Path, required=True)
     reanalyze = commands.add_parser(
         "reanalyze-campaign",
         help="Rebuild features in a new directory using existing MD; test data excluded",
@@ -114,6 +131,31 @@ def main(argv=None):
                 )
             logger.info("openmmplumed: %s", bool(importlib.util.find_spec("openmmplumed")))
             logger.info("torch: %s", bool(importlib.util.find_spec("torch")))
+            return
+        if args.command == "directional":
+            from frustration_es.analysis.directional_validation import run_directional
+
+            run_directional(
+                args.campaign,
+                args.reference,
+                load_config(args.config),
+                args.output,
+                blind=args.blind,
+            )
+            return
+        if args.command == "probe-directions":
+            from frustration_es.directional.probes import run_probe_campaign
+
+            run_probe_campaign(
+                args.directions, args.reference, load_config(args.config), args.output
+            )
+            return
+        if args.command == "oracle-directions":
+            from frustration_es.directional.oracle import run_oracle_campaign
+
+            run_oracle_campaign(
+                args.directions, args.reference, load_config(args.config), args.output
+            )
             return
         if args.command == "configure":
             from frustration_es.interactive import configure_analysis
